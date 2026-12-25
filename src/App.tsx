@@ -3,6 +3,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ARTICLES } from './data/articles';
 import type { Article, Language, PageRoute, ReviewCategory } from './data/types';
+import { BRAND_NAME, UI_STRINGS } from './data/uiStrings';
 import { AboutPage } from './pages/AboutPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { ContactPage } from './pages/ContactPage';
@@ -11,13 +12,10 @@ import { InsightsPage } from './pages/InsightsPage';
 import { ReviewsPage } from './pages/ReviewsPage';
 
 const LANGUAGE_STORAGE_KEY = 'kolper_language';
-const LEGACY_LANGUAGE_STORAGE_KEY = 'vernier_language';
 
 function readStoredLanguage(): Language {
   try {
-    const saved =
-      window.localStorage.getItem(LANGUAGE_STORAGE_KEY) ??
-      window.localStorage.getItem(LEGACY_LANGUAGE_STORAGE_KEY);
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
     return saved === 'vi' ? 'vi' : 'en';
   } catch {
     return 'en';
@@ -32,6 +30,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.title = `${BRAND_NAME} — ${UI_STRINGS.tagline[language]}`;
     try {
       window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
     } catch {
