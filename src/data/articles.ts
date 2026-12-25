@@ -34,7 +34,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 12,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     statusNote: {
       en: 'Reference Template — Review-unit measurements marked as placeholders pending direct evaluation.',
       vi: 'Khung tham chiếu — Các số liệu thực tế trên thiết bị mẫu được để dạng giữ chỗ cho tới khi đo trực tiếp.',
@@ -55,8 +55,8 @@ export const ARTICLES: Article[] = [
           },
           {
             text: {
-              en: 'This inaugural Vernier edition serves two purposes. First, it explains mechanical keyboard fundamentals in plain language for readers researching their first thoughtful purchase. Second, it establishes a transparent nine-section review framework where unverified product numbers remain visibly open until a physical unit is examined directly.',
-              vi: 'Chuyên đề đầu tiên của Vernier hướng tới hai mục đích: thứ nhất là giải thích nguyên lý bàn phím cơ bằng ngôn ngữ gần gũi cho người mới tìm hiểu; thứ hai là thiết lập khung đánh giá chín phần minh bạch, giữ nguyên trạng thái chờ đối với các thông số chưa có thiết bị kiểm chứng trực tiếp.',
+              en: 'This inaugural Kolper edition serves two purposes. First, it explains mechanical keyboard fundamentals in plain language for readers researching their first thoughtful purchase. Second, it establishes a transparent nine-section review framework where unverified product numbers remain visibly open until a physical unit is examined directly.',
+              vi: 'Chuyên đề đầu tiên của Kolper hướng tới hai mục đích: thứ nhất là giải thích nguyên lý bàn phím cơ bằng ngôn ngữ gần gũi cho người mới tìm hiểu; thứ hai là thiết lập khung đánh giá chín phần minh bạch, giữ nguyên trạng thái chờ đối với các thông số chưa có thiết bị kiểm chứng trực tiếp.',
             },
             evidence: 'analysis',
           },
@@ -334,8 +334,8 @@ export const ARTICLES: Article[] = [
         paragraphs: [
           {
             text: {
-              en: 'A final buying recommendation requires hands-on inspection of the exact product revision, pricing at the time of publication, and direct comparison against relevant peers. Until a review unit completes that process, Vernier withholds scores and purchase verdicts.',
-              vi: 'Một khuyến nghị mua sắm cuối cùng luôn đòi hỏi quá trình kiểm tra trực tiếp đúng phiên bản sản phẩm, giá bán tại thời điểm đăng bài và so sánh công bằng với đối thủ cùng phân khúc. Cho tới khi hoàn tất quy trình đó, Vernier không đưa ra điểm số hay phán quyết mua hay không mua.',
+              en: 'A final buying recommendation requires hands-on inspection of the exact product revision, pricing at the time of publication, and direct comparison against relevant peers. Until a review unit completes that process, Kolper withholds scores and purchase verdicts.',
+              vi: 'Một khuyến nghị mua sắm cuối cùng luôn đòi hỏi quá trình kiểm tra trực tiếp đúng phiên bản sản phẩm, giá bán tại thời điểm đăng bài và so sánh công bằng với đối thủ cùng phân khúc. Cho tới khi hoàn tất quy trình đó, Kolper không đưa ra điểm số hay phán quyết mua hay không mua.',
             },
             evidence: 'analysis',
           },
@@ -434,7 +434,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 7,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     statusNote: {
       en: 'Component study & evaluation checklist.',
       vi: 'Chuyên đề linh kiện & danh sách kiểm tra.',
@@ -518,7 +518,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 6,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     statusNote: {
       en: 'Template — Awaiting first physical review unit.',
       vi: 'Khung mẫu — Chờ thiết bị đánh giá thực tế đầu tiên.',
@@ -623,7 +623,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 7,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     statusNote: {
       en: 'Template — Subjective sound impressions intentionally left blank.',
       vi: 'Khung mẫu — Cảm nhận âm thanh chủ quan được để trống có chủ đích.',
@@ -705,7 +705,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 8,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     statusNote: {
       en: 'Template — Ready for measured thermal and battery logs.',
       vi: 'Khung mẫu — Sẵn sàng cập nhật số liệu nhiệt độ & pin.',
@@ -787,7 +787,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 6,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     statusNote: {
       en: 'Template — Camera samples not fabricated or simulated.',
       vi: 'Khung mẫu — Không giả lập hay tạo ảnh chụp thử giả.',
@@ -852,7 +852,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 5,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     statusNote: {
       en: 'Reference framework — Electrical tests require certified load hardware.',
       vi: 'Khung tham chiếu — Đo tải điện cần thiết bị kiểm chuẩn chuyên dụng.',
@@ -917,7 +917,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 6,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     tags: ['latency', 'polling rate', 'debounce', 'scan rate', 'usb', 'độ trễ'],
     sections: [
       {
@@ -984,7 +984,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 5,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     tags: ['acoustics', 'gasket mount', 'top mount', 'tray mount', 'âm thanh'],
     sections: [
       {
@@ -1044,7 +1044,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 6,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     tags: ['display', 'oled', 'lcd', 'ips', 'brightness', 'srgb', 'màn hình'],
     sections: [
       {
@@ -1105,7 +1105,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 5,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     tags: ['buying guide', 'keyboard', 'layout', 'beginners', 'hướng dẫn chọn mua'],
     sections: [
       {
@@ -1159,7 +1159,7 @@ export const ARTICLES: Article[] = [
       vi: 'Tháng 12, 2026',
     },
     readingTimeMinutes: 4,
-    author: 'Vernier Editorial Desk',
+    author: 'Kolper Editorial Desk',
     tags: ['wireless', 'bluetooth', '2.4ghz', 'wired', 'buying guide', 'kết nối'],
     sections: [
       {

@@ -10,11 +10,14 @@ import { HomePage } from './pages/HomePage';
 import { InsightsPage } from './pages/InsightsPage';
 import { ReviewsPage } from './pages/ReviewsPage';
 
-const LANGUAGE_STORAGE_KEY = 'vernier_language';
+const LANGUAGE_STORAGE_KEY = 'kolper_language';
+const LEGACY_LANGUAGE_STORAGE_KEY = 'vernier_language';
 
 function readStoredLanguage(): Language {
   try {
-    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    const saved =
+      window.localStorage.getItem(LANGUAGE_STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_LANGUAGE_STORAGE_KEY);
     return saved === 'vi' ? 'vi' : 'en';
   } catch {
     return 'en';

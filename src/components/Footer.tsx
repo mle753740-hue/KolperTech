@@ -42,9 +42,16 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
               <button
                 type="button"
                 onClick={() => onNavigate('home')}
-                className="text-[22px] font-semibold tracking-[-0.025em] text-[#F7F7F5] cursor-pointer"
+                aria-label={BRAND_NAME}
+                className="inline-flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F7F5]"
               >
-                {BRAND_NAME}
+                <img
+                  src="/assets/kolper-logo.png"
+                  alt={BRAND_NAME}
+                  width={1092}
+                  height={287}
+                  className="h-[26px] sm:h-[28px] w-auto object-contain select-none"
+                />
               </button>
               <p className="mt-2 text-[14px] text-[#C8CACF] tracking-[0.005em]">
                 {UI_STRINGS.tagline[language]}

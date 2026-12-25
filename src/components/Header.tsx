@@ -34,13 +34,21 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 bg-[#F7F7F5]/95 backdrop-blur-sm border-b border-[#E5E5E2]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element brand wordmark */}
+        {/* Zone 1: Official K emblem + Manrope Kolper wordmark */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="text-[19px] font-semibold tracking-[-0.025em] text-[#17191D] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
+          className="inline-flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.025em] text-[#17191D] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
         >
-          {BRAND_NAME}
+          <img
+            src="/assets/kolper-k.png"
+            alt=""
+            width={407}
+            height={279}
+            aria-hidden="true"
+            className="h-[19px] sm:h-[21px] w-auto object-contain shrink-0 select-none"
+          />
+          <span>{BRAND_NAME}</span>
         </button>
 
         {/* Zone 2: Single-line navigation links */}

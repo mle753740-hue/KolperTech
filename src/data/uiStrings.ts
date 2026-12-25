@@ -1,8 +1,8 @@
 import type { EvidenceType, Language, ReviewCategory } from './types';
 
-export const BRAND_NAME = 'Vernier';
+export const BRAND_NAME = 'Kolper';
 
-export const PUBLICATION_EMAIL = 'editorial@vernierjournal.example';
+export const PUBLICATION_EMAIL = '[contact-email-placeholder]';
 
 export const UI_STRINGS = {
   tagline: {
@@ -116,8 +116,8 @@ export const UI_STRINGS = {
       vi: 'Báo chí công nghệ rõ ràng, dựa trên bằng chứng và không chạy theo sự phô trương.',
     },
     manifestoBody: {
-      en: 'Modern product marketing buries practical differences under superlatives and spec sheets. Vernier separates manufacturer claims, established engineering research, direct hands-on observations, and editorial analysis—so you can judge every trade-off for yourself.',
-      vi: 'Quảng cáo hiện đại thường che lấp những khác biệt thực tế bằng lời lẽ phóng đại và thông số dày đặc. Vernier tách bạch rõ tuyên bố của nhà sản xuất, nghiên cứu kỹ thuật độc lập, quan sát thực tế và phân tích biên tập—để bạn tự đánh giá mọi sự đánh đổi.',
+      en: 'Modern product marketing buries practical differences under superlatives and spec sheets. Kolper separates manufacturer claims, established engineering research, direct hands-on observations, and editorial analysis—so you can judge every trade-off for yourself.',
+      vi: 'Quảng cáo hiện đại thường che lấp những khác biệt thực tế bằng lời lẽ phóng đại và thông số dày đặc. Kolper tách bạch rõ tuyên bố của nhà sản xuất, nghiên cứu kỹ thuật độc lập, quan sát thực tế và phân tích biên tập—để bạn tự đánh giá mọi sự đánh đổi.',
     },
     latestReviewsTitle: { en: 'Latest reviews & frameworks', vi: 'Đánh giá & khung tham chiếu mới' },
     latestReviewsSub: {
@@ -160,14 +160,14 @@ export const UI_STRINGS = {
     allTopics: { en: 'All topics', vi: 'Mọi chủ đề' },
   },
   about: {
-    eyebrow: { en: 'About Vernier', vi: 'Về Vernier' },
+    eyebrow: { en: 'About Kolper', vi: 'Về Kolper' },
     title: {
       en: 'Independent analysis built for long-term clarity.',
       vi: 'Phân tích độc lập hướng tới sự rõ ràng bền vững.',
     },
     intro: {
-      en: 'Vernier is an independent bilingual technology publication created as a calm counterpoint to hurried spec dumps and affiliate-driven product rankings. Our name comes from the vernier scale—a simple mechanical instrument designed to make careful measurement legible.',
-      vi: 'Vernier là ấn phẩm công nghệ song ngữ độc lập, ra đời như một khoảng lặng trước làn sóng điểm tin vội vàng và bảng xếp hạng chạy theo hoa hồng. Tên gọi bắt nguồn từ thước du xích (vernier)—một dụng cụ cơ khí đơn giản giúp việc đo đạc chính xác trở nên dễ đọc.',
+      en: 'Kolper is an independent bilingual technology publication created as a calm counterpoint to hurried spec dumps and affiliate-driven product rankings. Every article is structured to make trade-offs, hardware fundamentals, and evidence sources legible at a glance.',
+      vi: 'Kolper là ấn phẩm công nghệ song ngữ độc lập, ra đời như một khoảng lặng trước làn sóng điểm tin vội vàng và bảng xếp hạng chạy theo hoa hồng. Mỗi bài viết đều được cấu trúc rõ ràng để người đọc dễ dàng cân nhắc sự đánh đổi, nguyên lý phần cứng và cơ sở nguồn tin.',
     },
     philosophyTitle: { en: 'Editorial principles', vi: 'Nguyên tắc biên tập' },
     principles: [
@@ -211,8 +211,8 @@ export const UI_STRINGS = {
     },
     templatePolicyTitle: { en: 'Transparency note on sample content', vi: 'Lưu ý minh bạch về nội dung mẫu' },
     templatePolicyBody: {
-      en: 'This initial edition establishes Vernier’s editorial architecture and its first project template covering mechanical keyboards. Specific product reviews use clearly labeled placeholder entries ready to be replaced as review units are examined directly.',
-      vi: 'Phiên bản đầu tiên này thiết lập kiến trúc biên tập của Vernier và chuyên đề khung đầu tiên về bàn phím cơ. Các mục dành cho sản phẩm cụ thể sử dụng chỗ giữ chỗ được đánh dấu rõ ràng, sẵn sàng cập nhật khi có thiết bị thực tế.',
+      en: 'This initial edition establishes Kolper’s editorial architecture and its first project template covering mechanical keyboards. Specific product reviews use clearly labeled placeholder entries ready to be replaced as review units are examined directly.',
+      vi: 'Phiên bản đầu tiên này thiết lập kiến trúc biên tập của Kolper và chuyên đề khung đầu tiên về bàn phím cơ. Các mục dành cho sản phẩm cụ thể sử dụng chỗ giữ chỗ được đánh dấu rõ ràng, sẵn sàng cập nhật khi có thiết bị thực tế.',
     },
   },
   contact: {
@@ -251,8 +251,8 @@ export const UI_STRINGS = {
         vi: 'Tin nhắn đã được xác thực hợp lệ',
       },
       successBody: {
-        en: 'Thank you for writing to Vernier. In this static portfolio edition, your message has been previewed below rather than transmitted.',
-        vi: 'Cảm ơn bạn đã liên hệ với Vernier. Ở phiên bản tĩnh này, nội dung tin nhắn được hiển thị xem trước ngay bên dưới thay vì gửi qua máy chủ.',
+        en: 'Thank you for writing to Kolper. In this static portfolio edition, your message has been previewed below rather than transmitted.',
+        vi: 'Cảm ơn bạn đã liên hệ với Kolper. Ở phiên bản tĩnh này, nội dung tin nhắn được hiển thị xem trước ngay bên dưới thay vì gửi qua máy chủ.',
       },
       errors: {
         nameRequired: { en: 'Please enter your name.', vi: 'Vui lòng nhập họ và tên.' },
@@ -307,8 +307,8 @@ export const UI_STRINGS = {
       vi: 'Ấn phẩm biên tập độc lập. Không chèn liên kết tiếp thị dày đặc. Tách bạch rõ giữa thông số xác minh, nghiên cứu, quan sát thực tế và phân tích.',
     },
     copyright: {
-      en: 'Vernier Journal. All rights reserved.',
-      vi: 'Vernier Journal. Bảo lưu mọi quyền.',
+      en: 'Kolper. All rights reserved.',
+      vi: 'Kolper. Bảo lưu mọi quyền.',
     },
     languageLabel: { en: 'Edition', vi: 'Phiên bản' },
   },
