@@ -13,6 +13,7 @@ export type ParsedRoute =
   | { page: 'home' }
   | { page: 'reviews'; category: 'all' | ReviewCategory }
   | { page: 'insights' }
+  | { page: 'compare'; category?: 'all' | ReviewCategory }
   | { page: 'about' }
   | { page: 'contact' }
   | { page: 'article'; slug: string }
@@ -68,6 +69,19 @@ export function parseHashRoute(hash: string): ParsedRoute {
     return { page: 'insights' };
   }
 
+  if (head === 'compare') {
+    if (!second) {
+      return { page: 'compare' };
+    }
+    if (rest.length === 0 && second === 'all') {
+      return { page: 'compare', category: 'all' };
+    }
+    if (rest.length === 0 && isReviewCategory(second)) {
+      return { page: 'compare', category: second };
+    }
+    return { page: 'compare' };
+  }
+
   if (head === 'about' && !second) {
     return { page: 'about' };
   }
@@ -99,6 +113,11 @@ export function buildHashRoute(
     }
     case 'insights':
       return '#/insights';
+    case 'compare': {
+      const cat = options?.category;
+      if (!cat || cat === 'all') return '#/compare';
+      return `#/compare/${encodeURIComponent(cat)}`;
+    }
     case 'about':
       return '#/about';
     case 'contact':

@@ -4,6 +4,7 @@ export type PageRoute =
   | 'home'
   | 'reviews'
   | 'insights'
+  | 'compare'
   | 'about'
   | 'contact'
   | 'article';
@@ -163,3 +164,35 @@ export interface ConnectivitySpec {
   constraints: BilingualText;
   evidence: EvidenceType;
 }
+
+export interface ComparisonSpecField {
+  key: string;
+  label: BilingualText;
+}
+
+export interface ComparisonSpecGroup {
+  id: string;
+  title: BilingualText;
+  fields: ComparisonSpecField[];
+}
+
+export type ProductDataStatus = 'demonstration' | 'verified';
+
+export interface ComparisonProduct {
+  id: string;
+  name: BilingualText;
+  brand: BilingualText;
+  category: ReviewCategory;
+  dataStatus: ProductDataStatus;
+  image?: string;
+  diagramType?: Article['diagramType'];
+  imageAlt: BilingualText;
+  summary: BilingualText;
+  specs: Record<string, BilingualText | null>;
+  features: BilingualText[];
+  advantages: BilingualText[];
+  limitations: BilingualText[];
+  targetUser: BilingualText;
+  editorialFocus: BilingualText;
+}
+

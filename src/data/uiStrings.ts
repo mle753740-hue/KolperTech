@@ -20,6 +20,7 @@ export const UI_STRINGS = {
     home: { en: 'Home', vi: 'Trang chủ' },
     reviews: { en: 'Reviews', vi: 'Đánh giá' },
     insights: { en: 'Insights', vi: 'Kiến thức' },
+    compare: { en: 'Compare', vi: 'So sánh' },
     about: { en: 'About', vi: 'Giới thiệu' },
     contact: { en: 'Contact', vi: 'Liên hệ' },
     openMenu: { en: 'Open navigation menu', vi: 'Mở menu điều hướng' },
@@ -134,7 +135,88 @@ export const UI_STRINGS = {
     limitationsTitle: { en: 'Limitations', vi: 'Hạn chế' },
   },
   home: {
+    heroEdition: {
+      en: 'Independent Technology Editorial · Bilingual EN / VI',
+      vi: 'Ấn phẩm Công nghệ Độc lập · Song ngữ EN / VI',
+    },
+    heroDescription: {
+      en: 'Measured product examinations, clear hardware fundamentals, and structured comparisons—stripped of marketing noise.',
+      vi: 'Phân tích sản phẩm chừng mực, kiến thức phần cứng rõ ràng và so sánh có cấu trúc—loại bỏ mọi sự phô trương quảng cáo.',
+    },
+    heroPrimaryCta: {
+      en: 'Explore Reviews',
+      vi: 'Khám phá Đánh giá',
+    },
+    heroSecondaryCta: {
+      en: 'Compare Products',
+      vi: 'So sánh sản phẩm',
+    },
+    heroMediaCaption: {
+      en: 'Precision hardware · Study in obsidian & platinum',
+      vi: 'Phần cứng chính xác · Sắc đen than & bạc Platinum',
+    },
     featuredEyebrow: { en: 'Featured Editorial Monograph', vi: 'Chuyên đề biên tập nổi bật' },
+    latestSectionEyebrow: { en: 'Recent Dispatches', vi: 'Bài viết mới nhất' },
+    latestSectionTitle: { en: 'Latest articles', vi: 'Bài viết mới' },
+    latestSectionSub: {
+      en: 'A calm mix of product examinations, hardware primers, and structured buying frameworks.',
+      vi: 'Sự kết hợp giữa bài đánh giá sản phẩm, kiến thức phần cứng nền tảng và khung chọn mua thực tế.',
+    },
+    discoveryEyebrow: { en: 'Coverage Index', vi: 'Danh mục chuyên môn' },
+    discoveryTitle: { en: 'Product discovery', vi: 'Khám phá danh mục' },
+    discoverySub: {
+      en: 'Six everyday hardware categories examined with tailored evaluation criteria.',
+      vi: 'Sáu nhóm thiết bị thường nhật được phân tích theo hệ tiêu chí riêng biệt.',
+    },
+    discoveryBrowseAction: { en: 'Browse category', vi: 'Xem danh mục' },
+    discoveryHints: {
+      keyboards: {
+        en: 'Layouts, mounting architecture, switches & acoustics.',
+        vi: 'Bố cục, ngàm gắn, switch & âm học.',
+      },
+      mice: {
+        en: 'Shell geometry, sensor specs & wireless consistency.',
+        vi: 'Dáng cầm, thông số cảm biến & kết nối không dây.',
+      },
+      headphones: {
+        en: 'Acoustic isolation, comfort & long-term serviceability.',
+        vi: 'Thiết kế âm học, độ êm đeo & khả năng bảo trì.',
+      },
+      smartphones: {
+        en: 'Optics, display restraint, software lifespan & repair.',
+        vi: 'Quang học, hiển thị, vòng đời phần mềm & sửa chữa.',
+      },
+      laptops: {
+        en: 'Thermals, portability, ports & upgrade paths.',
+        vi: 'Tản nhiệt, di động, cổng kết nối & nâng cấp.',
+      },
+      accessories: {
+        en: 'Standards compliance, USB PD wattage & durability.',
+        vi: 'Tuân thủ chuẩn kỹ thuật, công suất sạc & độ bền.',
+      },
+    } as Record<ReviewCategory, { en: string; vi: string }>,
+    comparisonEyebrow: { en: 'Product Intelligence', vi: 'Công cụ đối chiếu' },
+    comparisonTitle: {
+      en: 'Compare specifications with quiet precision.',
+      vi: 'So sánh thông số với sự chính xác điềm tĩnh.',
+    },
+    comparisonBody: {
+      en: 'Place up to three profiles side by side within the same category. Differing attributes surface cleanly while unverified fields remain honestly marked.',
+      vi: 'Đặt tối đa ba mẫu cùng chuyên mục cạnh nhau. Điểm khác biệt nổi bật nhẹ nhàng, còn thông số chưa xác thực luôn được đánh dấu minh bạch.',
+    },
+    comparisonCta: {
+      en: 'Open Product Comparison',
+      vi: 'Mở trang So sánh',
+    },
+    comparisonPreviewNote: {
+      en: 'Preview · Demonstration archetypes only',
+      vi: 'Xem trước · Chỉ gồm mẫu cấu hình minh họa',
+    },
+    comparisonOpenPair: {
+      en: 'View full matrix',
+      vi: 'Xem bảng đầy đủ',
+    },
+    aboutEyebrow: { en: 'About Kolper', vi: 'Về Kolper' },
     manifestoTitle: {
       en: 'Clear, evidence-based technology journalism without the noise.',
       vi: 'Báo chí công nghệ rõ ràng, dựa trên bằng chứng và không chạy theo sự phô trương.',
@@ -608,6 +690,144 @@ export const UI_STRINGS = {
         },
       ],
     } as Record<ReviewCategory, EvaluationCriterion[]>,
+  },
+  compare: {
+    eyebrow: { en: 'Product Comparison', vi: 'So sánh sản phẩm' },
+    title: {
+      en: 'Side-by-side specifications, without the sales pitch.',
+      vi: 'Đối chiếu thông số trực diện, không lời lẽ quảng cáo.',
+    },
+    description: {
+      en: 'Compare up to 3 profiles within the same category. Differences are highlighted quietly, identical fields step back, and missing specifications remain clearly marked.',
+      vi: 'So sánh tối đa 3 mẫu trong cùng chuyên mục. Điểm khác biệt được nhấn nhẹ, thông số giống nhau lùi lại và dữ liệu chưa có luôn được đánh dấu rõ ràng.',
+    },
+    demoBannerTitle: {
+      en: 'Demonstration Dataset (Archetypes Only)',
+      vi: 'Bộ dữ liệu minh họa (Chỉ gồm mẫu cấu hình tham chiếu)',
+    },
+    demoBannerBody: {
+      en: 'This initial MVP uses clearly labeled fictional archetype profiles rather than retail SKUs. No prices, ratings, benchmark scores, citations, or hands-on test results are claimed or invented.',
+      vi: 'Phiên bản MVP đầu tiên sử dụng các mẫu cấu hình minh họa thay vì sản phẩm thương mại cụ thể. Tuyệt đối không tự tạo giá bán, điểm đánh giá, benchmark, nguồn trích dẫn hay kết quả thử nghiệm thực tế.',
+    },
+    demoBadge: { en: 'Demo profile', vi: 'Mẫu minh họa' },
+    verifiedBadge: { en: 'Verified spec', vi: 'Thông số xác minh' },
+    browseTitle: { en: 'Select products to compare', vi: 'Chọn sản phẩm để so sánh' },
+    browseHint: {
+      en: 'Choose up to 3 profiles from the same category.',
+      vi: 'Chọn tối đa 3 mẫu trong cùng một danh mục.',
+    },
+    searchPlaceholder: {
+      en: 'Search products by name, brand, or trait…',
+      vi: 'Tìm sản phẩm theo tên, thương hiệu hoặc đặc điểm…',
+    },
+    clearSearch: { en: 'Clear search', vi: 'Xóa tìm kiếm' },
+    allCategories: { en: 'All categories', vi: 'Mọi danh mục' },
+    addToCompare: { en: 'Add to compare', vi: 'Thêm so sánh' },
+    selectedLabel: { en: 'Selected', vi: 'Đã chọn' },
+    removeLabel: { en: 'Remove', vi: 'Bỏ chọn' },
+    limitReached: { en: 'Limit reached (3/3)', vi: 'Đã đủ tối đa (3/3)' },
+    differentCategoryHint: {
+      en: 'Different category',
+      vi: 'Khác danh mục',
+    },
+    categoryConflictTitle: {
+      en: 'Comparisons are scoped to one category at a time.',
+      vi: 'Mỗi bảng so sánh chỉ đối chiếu các sản phẩm cùng chuyên mục.',
+    },
+    categoryConflictAction: {
+      en: (cat: string) => `Switch to ${cat}`,
+      vi: (cat: string) => `Chuyển sang ${cat}`,
+    },
+    dismiss: { en: 'Dismiss', vi: 'Đóng' },
+    clearComparison: { en: 'Clear comparison', vi: 'Xóa toàn bộ' },
+    jumpToTable: { en: 'View table', vi: 'Xem bảng' },
+    trayLabel: { en: 'Selected for comparison', vi: 'Đang chọn để so sánh' },
+    selectedCount: {
+      en: (count: number, max: number) => `${count} / ${max} selected`,
+      vi: (count: number, max: number) => `Đã chọn ${count} / ${max}`,
+    },
+    productCount: {
+      en: (count: number) => `${count} ${count === 1 ? 'profile' : 'profiles'}`,
+      vi: (count: number) => `${count} mẫu sản phẩm`,
+    },
+    noMatchesTitle: {
+      en: 'No matching profiles found',
+      vi: 'Không tìm thấy mẫu sản phẩm phù hợp',
+    },
+    noMatchesBody: {
+      en: 'Try another search term or switch the category filter.',
+      vi: 'Hãy thử từ khóa khác hoặc đổi bộ lọc danh mục.',
+    },
+    emptyTitle: {
+      en: 'No products selected for comparison',
+      vi: 'Chưa có sản phẩm nào trong bảng so sánh',
+    },
+    emptyBody: {
+      en: 'Select 1 to 3 profiles from the catalog above to inspect structured specifications, differences, and editorial trade-offs.',
+      vi: 'Chọn từ 1 đến 3 mẫu ở danh sách phía trên để đối chiếu thông số, điểm khác biệt và phân tích biên tập.',
+    },
+    loadExample: {
+      en: 'Load example laptop comparison',
+      vi: 'Mở ví dụ so sánh laptop',
+    },
+    tableHeading: { en: 'Specification Matrix', vi: 'Bảng đối chiếu thông số' },
+    showDiffOnly: { en: 'Show differences only', vi: 'Chỉ hiện điểm khác biệt' },
+    diffSummary: {
+      en: (differing: number, identical: number) =>
+        `${differing} differing · ${identical} identical`,
+      vi: (differing: number, identical: number) =>
+        `${differing} khác biệt · ${identical} giống nhau`,
+    },
+    noDiffsTitle: {
+      en: 'No differing specifications under the current selection.',
+      vi: 'Chưa có thông số khác biệt trong lựa chọn hiện tại.',
+    },
+    noDiffsBody: {
+      en: 'Add a second profile in the same category or disable "Show differences only" to view every row.',
+      vi: 'Thêm một mẫu khác cùng chuyên mục hoặc tắt chế độ "Chỉ hiện điểm khác biệt" để xem toàn bộ hàng.',
+    },
+    singleProductNote: {
+      en: 'Select at least one more profile in this category to highlight side-by-side differences.',
+      vi: 'Chọn thêm ít nhất một mẫu nữa trong chuyên mục này để làm nổi bật điểm khác biệt.',
+    },
+    diffBadge: { en: 'Differs', vi: 'Khác nhau' },
+    partialMissingBadge: { en: 'Incomplete', vi: 'Chưa đủ dữ liệu' },
+    notSpecified: { en: 'Not specified', vi: 'Chưa ghi rõ' },
+    attributeColumn: { en: 'Specification', vi: 'Thông số' },
+    overviewGroup: { en: 'Overview', vi: 'Tổng quan' },
+    brandRow: { en: 'Brand / Status', vi: 'Thương hiệu / Nguồn' },
+    categoryRow: { en: 'Category', vi: 'Danh mục' },
+    qualitativeGroup: { en: 'Editorial Evaluation', vi: 'Đánh giá biên tập' },
+    featuresRow: { en: 'Important features', vi: 'Tính năng đáng chú ý' },
+    advantagesRow: { en: 'Advantages', vi: 'Ưu điểm' },
+    limitationsRow: { en: 'Limitations', vi: 'Hạn chế' },
+    targetUserRow: { en: 'Target user / Use case', vi: 'Đối tượng phù hợp' },
+    insightsHeading: { en: 'Editorial Summary', vi: 'Tóm tắt biên tập' },
+    insightsSub: {
+      en: 'Structured observations derived solely from the displayed attributes—no score or objective winner is assigned.',
+      vi: 'Nhận định có cấu trúc chỉ dựa trên các thông số đang hiển thị—không chấm điểm hay tuyên bố người thắng tuyệt đối.',
+    },
+    keyDifferencesTitle: { en: 'Most important differences', vi: 'Các khác biệt chính' },
+    keyDifferencesEmpty: {
+      en: 'Add at least two profiles in the same category to compare concrete differences.',
+      vi: 'Hãy chọn ít nhất hai mẫu trong cùng chuyên mục để đối chiếu các khác biệt cụ thể.',
+    },
+    strengthsByProductTitle: {
+      en: 'What each profile emphasizes',
+      vi: 'Điểm mạnh nổi bật của từng mẫu',
+    },
+    audienceByProductTitle: {
+      en: 'Who each profile may suit',
+      vi: 'Nhóm người dùng phù hợp',
+    },
+    noWinnerNote: {
+      en: 'Note: Choosing between these profiles depends on workflow priorities, budget, and direct verification of final retail specifications. Kolper does not issue unverified ratings or declare a universal winner.',
+      vi: 'Lưu ý: Lựa chọn giữa các mẫu phụ thuộc vào nhu cầu thực tế, ngân sách và việc đối chiếu thông số chính thức của sản phẩm thương mại. Kolper không chấm điểm thiếu kiểm chứng hay chọn một mẫu chiến thắng cho mọi người.',
+    },
+    scrollCue: {
+      en: 'Scroll horizontally to compare all columns',
+      vi: 'Vuốt ngang để xem đầy đủ các cột',
+    },
   },
 };
 

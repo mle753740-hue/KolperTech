@@ -116,7 +116,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
               {UI_STRINGS.footer.navigate[language]}
             </h3>
             <ul className="space-y-2.5 text-[14px]">
-              {(['home', 'reviews', 'insights', 'about', 'contact'] as PageRoute[]).map(
+              {(['home', 'reviews', 'insights', 'compare', 'about', 'contact'] as PageRoute[]).map(
                 (route) => (
                   <li key={route}>
                     <button

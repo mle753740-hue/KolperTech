@@ -2,8 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ARTICLES } from './data/articles';
+import { COMPARISON_PRODUCTS, DEFAULT_COMPARE_IDS } from './data/products';
 import type { Article, Language, PageRoute, ReviewCategory } from './data/types';
 import { BRAND_NAME, UI_STRINGS } from './data/uiStrings';
+import { MAX_COMPARE_PRODUCTS, sanitizeCompareIds } from './lib/compareUtils';
 import { getAdjacentArticles, getRelatedArticles } from './lib/editorialUtils';
 import {
   buildHashRoute,
@@ -13,12 +15,14 @@ import {
 } from './lib/router';
 import { AboutPage } from './pages/AboutPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { ComparePage } from './pages/ComparePage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { InsightsPage } from './pages/InsightsPage';
 import { ReviewsPage } from './pages/ReviewsPage';
 
 const LANGUAGE_STORAGE_KEY = 'kolper_language';
+const COMPARE_STORAGE_KEY = 'kolper_compare_ids';
 
 interface ArticleOrigin {
   page: 'home' | 'reviews' | 'insights';
@@ -34,12 +38,34 @@ function readStoredLanguage(): Language {
   }
 }
 
+function readStoredCompareIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
+    if (raw === null) {
+      return [...DEFAULT_COMPARE_IDS];
+    }
+    const parsed: unknown = JSON.parse(raw);
+    return sanitizeCompareIds(parsed, COMPARISON_PRODUCTS, MAX_COMPARE_PRODUCTS);
+  } catch {
+    return [...DEFAULT_COMPARE_IDS];
+  }
+}
+
 function readInitialRouteState() {
   const parsed = parseHashRoute(window.location.hash);
   if (parsed.page === 'reviews') {
     return {
       page: 'reviews' as PageRoute,
       category: parsed.category,
+      compareCategory: 'laptops' as 'all' | ReviewCategory,
+      articleSlug: null as string | null,
+    };
+  }
+  if (parsed.page === 'compare') {
+    return {
+      page: 'compare' as PageRoute,
+      category: 'all' as 'all' | ReviewCategory,
+      compareCategory: (parsed.category ?? 'laptops') as 'all' | ReviewCategory,
       articleSlug: null as string | null,
     };
   }
@@ -47,6 +73,7 @@ function readInitialRouteState() {
     return {
       page: parsed.page as PageRoute,
       category: 'all' as 'all' | ReviewCategory,
+      compareCategory: 'laptops' as 'all' | ReviewCategory,
       articleSlug: null as string | null,
     };
   }
@@ -54,12 +81,14 @@ function readInitialRouteState() {
     return {
       page: 'article' as PageRoute,
       category: 'all' as 'all' | ReviewCategory,
+      compareCategory: 'laptops' as 'all' | ReviewCategory,
       articleSlug: parsed.slug,
     };
   }
   return {
     page: 'home' as PageRoute,
     category: 'all' as 'all' | ReviewCategory,
+    compareCategory: 'laptops' as 'all' | ReviewCategory,
     articleSlug: null as string | null,
   };
 }
@@ -71,6 +100,10 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<'all' | ReviewCategory>(
     initialRoute.category
   );
+  const [compareCategory, setCompareCategory] = useState<'all' | ReviewCategory>(
+    initialRoute.compareCategory
+  );
+  const [compareIds, setCompareIds] = useState<string[]>(readStoredCompareIds);
   const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(
     initialRoute.articleSlug
   );
@@ -88,6 +121,8 @@ export default function App() {
       document.title = `${activeArticle.title[language]} — ${BRAND_NAME}`;
     } else if (currentPage === 'article' && !activeArticle) {
       document.title = `${UI_STRINGS.common.articleNotFoundTitle[language]} — ${BRAND_NAME}`;
+    } else if (currentPage === 'compare') {
+      document.title = `${UI_STRINGS.compare.eyebrow[language]} — ${BRAND_NAME}`;
     } else {
       document.title = `${BRAND_NAME} — ${UI_STRINGS.tagline[language]}`;
     }
@@ -97,6 +132,15 @@ export default function App() {
       // Ignore storage quota errors in restricted browsing contexts.
     }
   }, [language, currentPage, activeArticle]);
+
+  // Persist comparison selection locally
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(compareIds));
+    } catch {
+      // Ignore storage quota errors in restricted browsing contexts.
+    }
+  }, [compareIds]);
 
   // Normalize unknown/empty initial hash cleanly without adding a history entry
   useEffect(() => {
@@ -118,6 +162,12 @@ export default function App() {
       if (parsed.page === 'reviews') {
         setCurrentPage('reviews');
         setSelectedCategory(parsed.category);
+        setSelectedArticleSlug(null);
+      } else if (parsed.page === 'compare') {
+        setCurrentPage('compare');
+        if (parsed.category) {
+          setCompareCategory(parsed.category);
+        }
         setSelectedArticleSlug(null);
       } else if (parsed.page === 'article') {
         setCurrentPage('article');
@@ -182,6 +232,15 @@ export default function App() {
     pushHashRoute(buildHashRoute('reviews', { category }));
   }, []);
 
+  const handleCompareCategoryChange = useCallback((category: 'all' | ReviewCategory) => {
+    setCompareCategory(category);
+    pushHashRoute(buildHashRoute('compare', { category }));
+  }, []);
+
+  const handleCompareIdsChange = useCallback((nextIds: string[]) => {
+    setCompareIds(sanitizeCompareIds(nextIds, COMPARISON_PRODUCTS, MAX_COMPARE_PRODUCTS));
+  }, []);
+
   const handleSelectArticle = useCallback(
     (article: Article) => {
       if (currentPage === 'home' || currentPage === 'reviews' || currentPage === 'insights') {
@@ -238,7 +297,7 @@ export default function App() {
             articles={ARTICLES}
             language={language}
             onSelectArticle={handleSelectArticle}
-            onNavigate={(page) => handleNavigate(page)}
+            onNavigate={handleNavigate}
           />
         )}
 
@@ -257,6 +316,16 @@ export default function App() {
             articles={ARTICLES}
             language={language}
             onSelectArticle={handleSelectArticle}
+          />
+        )}
+
+        {currentPage === 'compare' && (
+          <ComparePage
+            language={language}
+            selectedIds={compareIds}
+            initialCategory={compareCategory}
+            onCategoryChange={handleCompareCategoryChange}
+            onSelectedIdsChange={handleCompareIdsChange}
           />
         )}
 

@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-compare: "Nunito Sans", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --color-canvas: #F7F7F5;
   --color-surface: #EFEFEC;
@@ -10,6 +11,7 @@
   --color-ink-secondary: #5C6066;
   --color-ink-muted: #777B80;
   --color-accent: #A6A6A0;
+  --color-platinum: #BFC3C8;
   --color-hairline: #E5E5E2;
   --color-hairline-dark: #2B2E34;
 }
@@ -36,9 +38,83 @@
   }
 }
 
+/* Chuyển động xuất hiện theo tầng cho khu vực Hero khi tải trang */
+@keyframes kolper-hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kolper-rule-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kolper-hero-media {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-reveal {
+  opacity: 0;
+  animation: kolper-hero-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-rule-reveal {
+  opacity: 0;
+  transform-origin: left center;
+  animation: kolper-rule-draw 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-media-reveal {
+  opacity: 0;
+  animation: kolper-hero-media 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Chuyển động hiện dần khi cuộn tới các phần nội dung trên trang chủ */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-reveal,
+  .hero-rule-reveal,
+  .hero-media-reveal,
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
   }
 
   *,
@@ -50,7 +126,7 @@
   }
 }
 
-/* Editorial long-form reading comfort */
+/* Nhịp đọc biên tập cho bài viết dài */
 .editorial-prose p {
   line-height: 1.78;
   color: #2A2D33;
@@ -60,7 +136,7 @@
   margin-top: 1.15rem;
 }
 
-/* Smooth hairline link underline */
+/* Gạch chân tinh tế cho liên kết điều hướng và CTA */
 .editorial-link {
   position: relative;
 }
@@ -81,6 +157,36 @@
 .editorial-link:hover::after,
 .editorial-link[data-active="true"]::after {
   transform: scaleX(1);
+}
+
+/* Điểm nhấn đường kẻ bạc Platinum mảnh khi hover liên kết điều hướng */
+.nav-editorial-link {
+  position: relative;
+}
+
+.nav-editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: var(--color-platinum);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.nav-editorial-link:hover::after {
+  transform: scaleX(1);
+  background-color: var(--color-platinum);
+}
+
+.nav-editorial-link[data-active="true"]::after {
+  transform: scaleX(1);
+  background-color: var(--color-ink);
 }
 
 .tabular-nums {
