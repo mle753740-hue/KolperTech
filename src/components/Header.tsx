@@ -1,10 +1,11 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import type { Language, PageRoute } from '../data/types';
+import type { ArticleKind, Language, PageRoute } from '../data/types';
 import { BRAND_NAME, UI_STRINGS } from '../data/uiStrings';
 
 interface HeaderProps {
   currentPage: PageRoute;
+  activeArticleKind?: ArticleKind;
   language: Language;
   onNavigate: (page: PageRoute) => void;
   onLanguageChange: (lang: Language) => void;
@@ -20,11 +21,23 @@ const NAV_ITEMS: { route: PageRoute; key: keyof typeof UI_STRINGS.nav }[] = [
 
 export function Header({
   currentPage,
+  activeArticleKind,
   language,
   onNavigate,
   onLanguageChange,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isRouteActive = (route: PageRoute): boolean => {
+    if (currentPage === route) return true;
+    if (currentPage === 'article' && activeArticleKind) {
+      if (activeArticleKind === 'review') return route === 'reviews';
+      if (activeArticleKind === 'insight' || activeArticleKind === 'guide') {
+        return route === 'insights';
+      }
+    }
+    return false;
+  };
 
   const handleNav = (route: PageRoute) => {
     setMobileOpen(false);
@@ -57,8 +70,7 @@ export function Header({
           className="hidden md:flex items-center gap-7 text-[14px] font-medium"
         >
           {NAV_ITEMS.map(({ route, key }) => {
-            const isActive =
-              currentPage === route || (route === 'reviews' && currentPage === 'article');
+            const isActive = isRouteActive(route);
             return (
               <button
                 key={route}
@@ -123,7 +135,7 @@ export function Header({
         <div className="md:hidden border-t border-[#E5E5E2] bg-[#F7F7F5]">
           <nav className="px-5 py-4 flex flex-col gap-1" aria-label="Mobile">
             {NAV_ITEMS.map(({ route, key }) => {
-              const isActive = currentPage === route;
+              const isActive = isRouteActive(route);
               return (
                 <button
                   key={route}

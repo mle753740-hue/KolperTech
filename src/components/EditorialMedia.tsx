@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Article } from '../data/types';
 
 interface EditorialMediaProps {
@@ -211,6 +211,10 @@ export function EditorialMedia({
   priority = false,
 }: EditorialMediaProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [image]);
 
   return (
     <div

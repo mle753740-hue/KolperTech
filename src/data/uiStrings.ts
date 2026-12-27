@@ -1,4 +1,11 @@
-import type { EvidenceType, Language, ReviewCategory } from './types';
+import type {
+  EvaluationBasis,
+  EvaluationCriterion,
+  EvidenceType,
+  Language,
+  ReferenceSourceType,
+  ReviewCategory,
+} from './types';
 
 export const BRAND_NAME = 'Kolper';
 
@@ -96,13 +103,30 @@ export const UI_STRINGS = {
     templateLabel: { en: 'Editorial Reference Template', vi: 'Khung biên tập tham chiếu' },
     copyEmail: { en: 'Copy email address', vi: 'Sao chép địa chỉ email' },
     emailCopied: { en: 'Email copied to clipboard', vi: 'Đã sao chép địa chỉ email' },
+    emailCopyFailed: {
+      en: 'Unable to copy email automatically',
+      vi: 'Không thể tự động sao chép địa chỉ email',
+    },
     resultsCount: {
       en: (count: number) => `${count} ${count === 1 ? 'article' : 'articles'}`,
       vi: (count: number) => `${count} bài viết`,
     },
     contentsTitle: { en: 'In this article', vi: 'Mục lục bài viết' },
+    onThisPage: { en: 'On this page', vi: 'Trên trang này' },
     evidenceLegendTitle: { en: 'Evidence standard', vi: 'Tiêu chuẩn dẫn chứng' },
     relatedTitle: { en: 'Continue reading', vi: 'Đọc tiếp' },
+    previousArticle: { en: 'Previous', vi: 'Bài trước' },
+    nextArticle: { en: 'Next', vi: 'Bài tiếp theo' },
+    backToTop: { en: 'Back to top', vi: 'Lên đầu trang' },
+    tableScrollHint: {
+      en: 'Scroll horizontally to view the full table',
+      vi: 'Vuốt ngang để xem toàn bộ bảng',
+    },
+    articleNotFoundTitle: { en: 'Article not found', vi: 'Không tìm thấy bài viết' },
+    articleNotFoundBody: {
+      en: 'The link may be incomplete or the article slug does not match a published entry in this edition.',
+      vi: 'Liên kết có thể chưa đầy đủ hoặc đường dẫn bài viết không khớp với nội dung nào trong ấn bản này.',
+    },
     specColumn: { en: 'Attribute', vi: 'Hạng mục' },
     valueColumn: { en: 'Value / Status', vi: 'Giá trị / Trạng thái' },
     basisColumn: { en: 'Source basis', vi: 'Cơ sở nguồn' },
@@ -343,6 +367,247 @@ export const UI_STRINGS = {
     soundLabel: { en: 'Acoustic character', vi: 'Đặc tính âm thanh' },
     useLabel: { en: 'Common scenarios', vi: 'Tình huống phổ biến' },
     actuationLabel: { en: 'Operating force slot', vi: 'Mục thông số lực nhấn' },
+    layoutTabsLabel: { en: 'Keyboard layout sizes', vi: 'Kích thước bố cục bàn phím' },
+    switchTabsLabel: { en: 'Mechanical switch types', vi: 'Các loại switch cơ học' },
+  },
+  credibility: {
+    publishedLabel: { en: 'Published', vi: 'Xuất bản' },
+    updatedLabel: { en: 'Updated', vi: 'Cập nhật' },
+    authorSectionTitle: { en: 'Authorship', vi: 'Tác giả & biên tập' },
+    aboutAuthorsTitle: { en: 'Authorship & Editorial Identity', vi: 'Tác giả & danh nghĩa biên tập' },
+    aboutAuthorsIntro: {
+      en: 'Kolper currently publishes under a single institutional byline. No fictional reviewers or unverified personal credentials are used.',
+      vi: 'Kolper hiện xuất bản dưới một danh nghĩa biên tập chung duy nhất. Chúng tôi không sử dụng tên tác giả giả định hay hồ sơ bằng cấp chưa được kiểm chứng.',
+    },
+    methodologyTitle: {
+      en: 'Review Methodology & Evaluation Criteria',
+      vi: 'Phương pháp đánh giá & tiêu chí chuyên mục',
+    },
+    methodologyIntro: {
+      en: 'Every category is judged against criteria relevant to how the hardware is actually used. Manufacturer specifications, independently verified findings, documented research, and subjective editorial analysis are kept visibly distinct.',
+      vi: 'Mỗi nhóm sản phẩm được xem xét dựa trên các tiêu chí gắn liền với nhu cầu sử dụng thực tế. Thông số nhà sản xuất, dữ liệu kiểm chứng độc lập, nghiên cứu tài liệu và nhận định chủ quan luôn được tách bạch rõ ràng.',
+    },
+    methodologyLink: { en: 'View editorial methodology', vi: 'Xem phương pháp biên tập' },
+    criteriaHeading: { en: 'Category-specific criteria', vi: 'Tiêu chí theo từng chuyên mục' },
+    criteriaFocusLabel: { en: 'What we examine', vi: 'Nội dung xem xét' },
+    criteriaBasisLabel: { en: 'Evidence expectation', vi: 'Cơ sở bằng chứng' },
+    sourcesHeading: { en: 'Sources and References', vi: 'Nguồn tài liệu & tham khảo' },
+    sourcesEmptyTitle: {
+      en: 'No external citations attached yet',
+      vi: 'Chưa gắn nguồn tham khảo bên ngoài',
+    },
+    sourcesEmptyBody: {
+      en: 'This entry is currently maintained as an editorial template or conceptual primer. Specific manufacturer datasheets, standards, or test logs will be listed here only after direct verification.',
+      vi: 'Bài viết này hiện được duy trì dưới dạng khung biên tập hoặc tài liệu khái niệm. Tài liệu nhà sản xuất, tiêu chuẩn kỹ thuật hoặc nhật ký đo kiểm sẽ chỉ được bổ sung sau khi xác minh trực tiếp.',
+    },
+    sourcePublisherLabel: { en: 'Publisher', vi: 'Đơn vị phát hành' },
+    sourcePublishedLabel: { en: 'Date', vi: 'Ngày phát hành' },
+    sourceAccessedLabel: { en: 'Checked', vi: 'Ngày kiểm tra' },
+    sourceOpenExternal: { en: 'View source', vi: 'Xem nguồn' },
+    sourceNewTabHint: { en: 'opens in a new tab', vi: 'mở trong tab mới' },
+    sourcePlaceholderTag: { en: 'Placeholder entry', vi: 'Mục giữ chỗ' },
+    evaluationLabel: { en: 'Evaluation basis', vi: 'Cơ sở đánh giá' },
+    factOpinionNote: {
+      en: 'Specifications and standards are kept separate from subjective editorial opinions.',
+      vi: 'Thông số kỹ thuật và tiêu chuẩn luôn được tách riêng khỏi nhận định chủ quan của biên tập.',
+    },
+    evaluationBasis: {
+      hands_on_tested: {
+        short: { en: 'Hands-on tested', vi: 'Đã thử nghiệm thực tế' },
+        label: { en: 'Independently tested', vi: 'Đã kiểm nghiệm độc lập' },
+        desc: {
+          en: 'Based on direct hands-on examination of the physical product, with observations distinguished from manufacturer specs.',
+          vi: 'Dựa trên quá trình kiểm tra trực tiếp thiết bị thực tế, phân biệt rõ quan sát cá nhân với thông số từ hãng.',
+        },
+      },
+      research_based: {
+        short: { en: 'Research-based', vi: 'Dựa trên nghiên cứu' },
+        label: { en: 'Research-based evaluation', vi: 'Đánh giá dựa trên nghiên cứu' },
+        desc: {
+          en: 'Synthesized from cited manufacturer documentation, technical standards, and independent references without claiming direct hands-on testing.',
+          vi: 'Tổng hợp từ tài liệu hãng, tiêu chuẩn kỹ thuật và nguồn độc lập có trích dẫn rõ ràng mà không nhận định đã thử nghiệm cầm tay.',
+        },
+      },
+      template: {
+        short: { en: 'Template', vi: 'Khung mẫu' },
+        label: { en: 'Editorial template / unverified draft', vi: 'Khung biên tập / bản nháp chưa kiểm chứng' },
+        desc: {
+          en: 'Structured framework or illustrative primer. Product measurements, hands-on impressions, or verified citations are pending.',
+          vi: 'Khung cấu trúc hoặc bài giải thích mang tính minh họa. Số liệu thực tế, trải nghiệm cầm tay hoặc nguồn trích dẫn xác thực vẫn đang chờ bổ sung.',
+        },
+      },
+    } as Record<
+      EvaluationBasis,
+      {
+        short: { en: string; vi: string };
+        label: { en: string; vi: string };
+        desc: { en: string; vi: string };
+      }
+    >,
+    sourceTypes: {
+      manufacturer_spec: { en: 'Manufacturer specification', vi: 'Thông số nhà sản xuất' },
+      technical_standard: { en: 'Technical standard', vi: 'Tiêu chuẩn kỹ thuật' },
+      independent_research: { en: 'Independent research', vi: 'Nghiên cứu độc lập' },
+      direct_measurement: { en: 'Direct measurement', vi: 'Đo kiểm trực tiếp' },
+      placeholder: { en: 'Placeholder — pending source', vi: 'Giữ chỗ — chờ nguồn' },
+    } as Record<ReferenceSourceType, { en: string; vi: string }>,
+    categoryMethodology: {
+      keyboards: [
+        {
+          label: { en: 'Layout & ergonomics', vi: 'Bố cục & công thái học' },
+          focus: {
+            en: 'Key count, cluster spacing, front height, typing angle, and shoulder alignment with pointing devices.',
+            vi: 'Số lượng phím, khoảng cách cụm phím, độ cao cạnh trước, góc nghiêng và vị trí đặt chuột.',
+          },
+          basisNote: {
+            en: 'Dimensions from verified spec or caliper; posture comfort noted as subjective analysis.',
+            vi: 'Kích thước lấy từ thông số hoặc thước kẹp; cảm giác cổ tay ghi nhận là phân tích chủ quan.',
+          },
+        },
+        {
+          label: { en: 'Build, mounting & acoustics', vi: 'Hoàn thiện, ngàm gắn & âm học' },
+          focus: {
+            en: 'Enclosure material, mounting architecture, stabilizer stability on wide keys, and resonance control.',
+            vi: 'Vật liệu vỏ, cấu trúc ngàm plate, độ chắc thanh cân bằng trên phím dài và khả năng kiểm soát cộng hưởng.',
+          },
+          basisNote: {
+            en: 'Materials from official docs; sound impressions strictly reserved for hands-on sessions.',
+            vi: 'Vật liệu từ tài liệu hãng; nhận xét âm thanh chỉ thực hiện khi trải nghiệm trực tiếp.',
+          },
+        },
+        {
+          label: { en: 'Switches, keycaps & repairability', vi: 'Switch, keycap & khả năng sửa chữa' },
+          focus: {
+            en: 'Hot-swap socket support, switch datasheet specs, plastic type, legend durability, and firmware remapping.',
+            vi: 'Hỗ trợ hot-swap, thông số datasheet switch, chất liệu nhựa, độ bền ký tự và khả năng gán phím.',
+          },
+          basisNote: {
+            en: 'Force/travel cited from switch datasheets; wear longevity grounded in materials research.',
+            vi: 'Lực/hành trình trích từ tài liệu switch; độ bền bề mặt dựa trên tài liệu vật liệu.',
+          },
+        },
+      ],
+      mice: [
+        {
+          label: { en: 'Shape & weight balance', vi: 'Dáng cầm & cân bằng trọng lượng' },
+          focus: {
+            en: 'Shell dimensions, hump placement, grip compatibility, and measured weight distribution.',
+            vi: 'Kích thước vỏ, vị trí gù lưng, độ phù hợp kiểu cầm và phân bổ trọng lượng thực tế.',
+          },
+          basisNote: {
+            en: 'Exact dimensions verified; grip comfort explicitly labeled as user-dependent opinion.',
+            vi: 'Kích thước được xác minh; độ vừa tay luôn gắn nhãn nhận định phụ thuộc cỡ tay người dùng.',
+          },
+        },
+        {
+          label: { en: 'Tracking, switches & wireless stability', vi: 'Cảm biến, nút bấm & độ ổn định không dây' },
+          focus: {
+            en: 'Polling modes, wake-from-sleep reliability, primary switch feel, and scroll wheel encoding.',
+            vi: 'Tần số quét, độ nhạy tỉnh từ chế độ ngủ, cảm giác nhấn nút chính và cơ chế con lăn.',
+          },
+          basisNote: {
+            en: 'Sensor specs cited from manufacturer; consistency notes require direct multi-surface use.',
+            vi: 'Thông số cảm biến theo NSX; nhận xét độ ổn định cần thử thực tế nhiều bề mặt.',
+          },
+        },
+      ],
+      headphones: [
+        {
+          label: { en: 'Acoustic design & isolation', vi: 'Thiết kế âm học & cách âm' },
+          focus: {
+            en: 'Open-back vs. closed-back trade-offs, sound leakage, and ambient attenuation.',
+            vi: 'Đánh đổi giữa thiết kế mở và đóng, độ rò âm và khả năng hạn chế tiếng ồn xung quanh.',
+          },
+          basisNote: {
+            en: 'Subjective listening impressions are never extrapolated from impedance or graphs alone.',
+            vi: 'Cảm nhận nghe nhạc không bao giờ được suy diễn chỉ từ trở kháng hay đồ thị đáp tuyến.',
+          },
+        },
+        {
+          label: { en: 'Comfort & serviceability', vi: 'Độ thoải mái & khả năng bảo trì' },
+          focus: {
+            en: 'Clamping force, earpad heat buildup, cable replaceability, and headband durability.',
+            vi: 'Lực kẹp, độ bí nhiệt đệm tai, dây cáp rời và độ bền quai đeo.',
+          },
+          basisNote: {
+            en: 'Electrical ratings (Ω, dB/mW) from datasheets; wear comfort strictly from prolonged testing.',
+            vi: 'Chỉ số điện (Ω, dB/mW) từ hãng; độ êm khi đeo lâu chỉ đánh giá qua thử nghiệm thực tế.',
+          },
+        },
+      ],
+      smartphones: [
+        {
+          label: { en: 'Optics & display fundamentals', vi: 'Quang học & hiển thị' },
+          focus: {
+            en: 'Sensor dimensions, optical stabilization, sustained outdoor brightness, and color restraint.',
+            vi: 'Kích thước cảm biến, chống rung quang học, độ sáng duy trì ngoài trời và độ tự nhiên màu sắc.',
+          },
+          basisNote: {
+            en: 'Hardware specs verified; no simulated camera samples or fabricated scores.',
+            vi: 'Xác minh thông số phần cứng; không dùng ảnh chụp giả lập hay điểm số tự đặt.',
+          },
+        },
+        {
+          label: { en: 'Software lifespan & repair', vi: 'Vòng đời phần mềm & sửa chữa' },
+          focus: {
+            en: 'Documented OS/security update windows, battery replacement access, and parts availability.',
+            vi: 'Thời hạn cập nhật hệ điều hành/bảo mật chính thức, khả năng thay pin và linh kiện.',
+          },
+          basisNote: {
+            en: 'Verified against published manufacturer support and repair documentation.',
+            vi: 'Đối chiếu trực tiếp từ chính sách hỗ trợ và tài liệu sửa chữa chính thức của hãng.',
+          },
+        },
+      ],
+      laptops: [
+        {
+          label: { en: 'Thermals, acoustics & portability', vi: 'Tản nhiệt, độ ồn & di động' },
+          focus: {
+            en: 'Measured weight with charger, fan pitch under steady workloads, and hinge/deck rigidity.',
+            vi: 'Trọng lượng thực kèm sạc, âm sắc quạt khi tải ổn định và độ cứng bản lề/khung phím.',
+          },
+          basisNote: {
+            en: 'No synthetic benchmark scores are published without reproducible test conditions.',
+            vi: 'Không đăng điểm số benchmark nếu thiếu điều kiện đo có thể kiểm chứng lại.',
+          },
+        },
+        {
+          label: { en: 'Ports & upgradeability', vi: 'Cổng kết nối & khả năng nâng cấp' },
+          focus: {
+            en: 'Display/data ratings per port, soldered vs. socketed RAM/SSD, and battery serviceability.',
+            vi: 'Chuẩn xuất hình/dữ liệu từng cổng, RAM/SSD hàn liền hay tháo rời và khả năng thay pin.',
+          },
+          basisNote: {
+            en: 'Confirmed against official service manuals and specification sheets.',
+            vi: 'Xác nhận dựa trên tài liệu bảo trì và bảng thông số chính thức.',
+          },
+        },
+      ],
+      accessories: [
+        {
+          label: { en: 'Standards compliance & labeling', vi: 'Tuân thủ chuẩn kỹ thuật & nhãn mác' },
+          focus: {
+            en: 'Explicit USB Power Delivery wattage, data throughput, and DisplayPort Alt Mode clarity.',
+            vi: 'Công suất sạc USB PD, tốc độ dữ liệu và khả năng xuất hình DisplayPort Alt Mode.',
+          },
+          basisNote: {
+            en: 'Rated capability cited from documentation; electrical load checks require certified meters.',
+            vi: 'Công suất định mức lấy từ tài liệu; kiểm tra tải điện thực cần thiết bị đo chuẩn.',
+          },
+        },
+        {
+          label: { en: 'Build durability & safety markings', vi: 'Độ bền vật lý & chứng nhận an toàn' },
+          focus: {
+            en: 'Strain relief, connector fit, cable stiffness, and verifiable certification listings.',
+            vi: 'Khớp giảm gập đầu cáp, độ khít cổng cắm, độ mềm dây và chứng nhận kiểm định rõ ràng.',
+          },
+          basisNote: {
+            en: 'Certification claims are accepted only when traceable to official registries.',
+            vi: 'Các tuyên bố chứng nhận chỉ được ghi nhận khi có thể đối chiếu nguồn chính thức.',
+          },
+        },
+      ],
+    } as Record<ReviewCategory, EvaluationCriterion[]>,
   },
 };
 

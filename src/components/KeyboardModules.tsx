@@ -31,7 +31,7 @@ export function KeyboardLayoutExplorer({ language }: ModuleProps) {
         </div>
         <div
           role="tablist"
-          aria-label="Keyboard layout sizes"
+          aria-label={UI_STRINGS.interactive.layoutTabsLabel[language]}
           className="inline-flex flex-wrap items-center gap-1 bg-[#E5E5E2]/60 p-1"
         >
           {KEYBOARD_LAYOUTS.map((item) => {
@@ -57,7 +57,11 @@ export function KeyboardLayoutExplorer({ language }: ModuleProps) {
       </div>
 
       {/* Orthographic proportional keycap diagram */}
-      <div className="py-7 overflow-x-auto">
+      <div className="pt-5 pb-7">
+        <p className="sm:hidden text-[11px] font-mono text-[#777B80] mb-2">
+          {UI_STRINGS.common.tableScrollHint[language]} →
+        </p>
+        <div className="overflow-x-auto">
         <div
           className="mx-auto border border-[#17191D] bg-[#F7F7F5] p-2.5 transition-all duration-200"
           style={{ width: `${Math.max(layout.relativeWidthPercent, 64)}%`, minWidth: '420px' }}
@@ -88,6 +92,7 @@ export function KeyboardLayoutExplorer({ language }: ModuleProps) {
               </div>
             ))}
           </div>
+        </div>
         </div>
         <div className="mt-3 text-center text-[11px] font-mono text-[#5C6066] tabular-nums">
           {UI_STRINGS.interactive.relativeWidth[language]}: ~{layout.relativeWidthPercent}% ·{' '}
@@ -154,7 +159,7 @@ export function SwitchComparisonModule({ language }: ModuleProps) {
         </h4>
         <div
           role="tablist"
-          aria-label="Mechanical switch types"
+          aria-label={UI_STRINGS.interactive.switchTabsLabel[language]}
           className="inline-flex items-center gap-1 bg-[#E5E5E2]/60 p-1"
         >
           {SWITCH_TYPES.map((item) => {
@@ -233,8 +238,12 @@ export function SwitchComparisonModule({ language }: ModuleProps) {
 
 export function KeycapMaterialTable({ language }: ModuleProps) {
   return (
-    <div className="my-8 overflow-x-auto border-t border-[#17191D]">
-      <table className="w-full text-left border-collapse text-[13.5px] min-w-[560px]">
+    <div className="my-8 space-y-2">
+      <p className="sm:hidden text-[11px] font-mono text-[#777B80]">
+        {UI_STRINGS.common.tableScrollHint[language]} →
+      </p>
+      <div className="overflow-x-auto border-t border-[#17191D]">
+        <table className="w-full text-left border-collapse text-[13.5px] min-w-[560px]">
         <thead>
           <tr className="border-b border-[#E5E5E2] text-[11px] font-mono uppercase tracking-[0.06em] text-[#5C6066]">
             <th className="py-3 pr-4 font-medium">{language === 'en' ? 'Material' : 'Vật liệu'}</th>
@@ -265,14 +274,19 @@ export function KeycapMaterialTable({ language }: ModuleProps) {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }
 
 export function ConnectivityTable({ language }: ModuleProps) {
   return (
-    <div className="my-8 overflow-x-auto border-t border-[#17191D]">
-      <table className="w-full text-left border-collapse text-[13.5px] min-w-[580px]">
+    <div className="my-8 space-y-2">
+      <p className="sm:hidden text-[11px] font-mono text-[#777B80]">
+        {UI_STRINGS.common.tableScrollHint[language]} →
+      </p>
+      <div className="overflow-x-auto border-t border-[#17191D]">
+        <table className="w-full text-left border-collapse text-[13.5px] min-w-[580px]">
         <thead>
           <tr className="border-b border-[#E5E5E2] text-[11px] font-mono uppercase tracking-[0.06em] text-[#5C6066]">
             <th className="py-3 pr-4 font-medium">{language === 'en' ? 'Mode' : 'Chuẩn kết nối'}</th>
@@ -303,6 +317,7 @@ export function ConnectivityTable({ language }: ModuleProps) {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { ArticleCard } from '../components/ArticleCard';
 import { EditorialMedia } from '../components/EditorialMedia';
 import type { Article, EvidenceType, Language, PageRoute } from '../data/types';
 import { UI_STRINGS } from '../data/uiStrings';
+import { estimateReadingTime } from '../lib/editorialUtils';
 
 interface HomePageProps {
   articles: Article[];
@@ -60,7 +61,7 @@ export function HomePage({
                 <span>{featured.publishedDate[language]}</span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  {featured.readingTimeMinutes} {UI_STRINGS.common.minRead[language]}
+                  ~{estimateReadingTime(featured, language)} {UI_STRINGS.common.minRead[language]}
                 </span>
               </div>
 
@@ -204,7 +205,7 @@ export function HomePage({
                     <span>{UI_STRINGS.categories[guide.category][language]}</span>
                     <span aria-hidden="true">·</span>
                     <span>
-                      {guide.readingTimeMinutes} {UI_STRINGS.common.minRead[language]}
+                      ~{estimateReadingTime(guide, language)} {UI_STRINGS.common.minRead[language]}
                     </span>
                   </div>
                   <h3 className="text-[22px] sm:text-[24px] leading-[1.25] font-semibold tracking-[-0.015em] text-[#F7F7F5] group-hover:underline underline-offset-4 decoration-[#777B80] mb-3">

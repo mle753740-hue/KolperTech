@@ -35,6 +35,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 12,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     statusNote: {
       en: 'Reference Template — Review-unit measurements marked as placeholders pending direct evaluation.',
       vi: 'Khung tham chiếu — Các số liệu thực tế trên thiết bị mẫu được để dạng giữ chỗ cho tới khi đo trực tiếp.',
@@ -366,6 +368,8 @@ export const ARTICLES: Article[] = [
             id: 'ref-1',
             title: { en: 'USB Human Interface Devices (HID) Usage Tables Specification', vi: 'Tài liệu chuẩn USB Human Interface Devices (HID)' },
             source: 'USB Implementers Forum (usb.org)',
+            publisher: 'USB Implementers Forum',
+            sourceType: 'technical_standard',
             note: {
               en: 'Defines standard keyboard scan codes, key rollover reporting, and wired host communication.',
               vi: 'Quy định mã quét phím tiêu chuẩn, báo cáo nhấn nhiều phím đồng thời và giao tiếp có dây.',
@@ -375,6 +379,8 @@ export const ARTICLES: Article[] = [
             id: 'ref-2',
             title: { en: 'QMK Firmware Documentation — Key Matrices & Layouts', vi: 'Tài liệu QMK Firmware — Ma trận phím & bố cục' },
             source: 'QMK Open-Source Project (docs.qmk.fm)',
+            publisher: 'QMK Open-Source Project',
+            sourceType: 'technical_standard',
             note: {
               en: 'Reference architecture for programmable layers, debouncing algorithms, and ANSI/ISO layouts.',
               vi: 'Tài liệu tham chiếu về lập trình lớp phím, thuật toán chống dội phím (debounce) và bố cục ANSI/ISO.',
@@ -384,6 +390,8 @@ export const ARTICLES: Article[] = [
             id: 'ref-3',
             title: { en: 'Polymer Properties Reference: ABS vs. PBT Thermoplastics', vi: 'Tham khảo đặc tính nhựa nhiệt dẻo: ABS và PBT' },
             source: 'Materials Engineering Datasheets',
+            publisher: 'Materials Engineering Datasheets',
+            sourceType: 'independent_research',
             note: {
               en: 'Supports surface hardness, chemical resistance, and abrasion comparisons between common keycap plastics.',
               vi: 'Cơ sở đối chiếu độ cứng bề mặt, khả năng kháng hóa chất và chống mài bóng giữa hai loại nhựa keycap phổ biến.',
@@ -393,6 +401,9 @@ export const ARTICLES: Article[] = [
             id: 'ref-4',
             title: { en: '[Add Product Datasheet & Firmware Revision URL]', vi: '[Bổ sung đường dẫn datasheet sản phẩm & phiên bản firmware]' },
             source: 'Manufacturer Primary Source (Placeholder)',
+            publisher: 'Manufacturer Primary Source',
+            sourceType: 'placeholder',
+            isPlaceholder: true,
             note: {
               en: 'Populate with official specs, warranty terms, and date accessed before publishing a product review.',
               vi: 'Điền thông số chính thức, điều kiện bảo hành và ngày truy cập trước khi xuất bản bài đánh giá thực tế.',
@@ -435,6 +446,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 7,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     statusNote: {
       en: 'Component study & evaluation checklist.',
       vi: 'Chuyên đề linh kiện & danh sách kiểm tra.',
@@ -519,6 +532,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 6,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     statusNote: {
       en: 'Template — Awaiting first physical review unit.',
       vi: 'Khung mẫu — Chờ thiết bị đánh giá thực tế đầu tiên.',
@@ -624,6 +639,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 7,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     statusNote: {
       en: 'Template — Subjective sound impressions intentionally left blank.',
       vi: 'Khung mẫu — Cảm nhận âm thanh chủ quan được để trống có chủ đích.',
@@ -706,6 +723,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 8,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     statusNote: {
       en: 'Template — Ready for measured thermal and battery logs.',
       vi: 'Khung mẫu — Sẵn sàng cập nhật số liệu nhiệt độ & pin.',
@@ -788,6 +807,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 6,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     statusNote: {
       en: 'Template — Camera samples not fabricated or simulated.',
       vi: 'Khung mẫu — Không giả lập hay tạo ảnh chụp thử giả.',
@@ -853,6 +874,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 5,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     statusNote: {
       en: 'Reference framework — Electrical tests require certified load hardware.',
       vi: 'Khung tham chiếu — Đo tải điện cần thiết bị kiểm chuẩn chuyên dụng.',
@@ -918,6 +941,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 6,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     tags: ['latency', 'polling rate', 'debounce', 'scan rate', 'usb', 'độ trễ'],
     sections: [
       {
@@ -985,6 +1010,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 5,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     tags: ['acoustics', 'gasket mount', 'top mount', 'tray mount', 'âm thanh'],
     sections: [
       {
@@ -1045,6 +1072,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 6,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     tags: ['display', 'oled', 'lcd', 'ips', 'brightness', 'srgb', 'màn hình'],
     sections: [
       {
@@ -1106,6 +1135,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 5,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     tags: ['buying guide', 'keyboard', 'layout', 'beginners', 'hướng dẫn chọn mua'],
     sections: [
       {
@@ -1160,6 +1191,8 @@ export const ARTICLES: Article[] = [
     },
     readingTimeMinutes: 4,
     author: 'Kolper Editorial Desk',
+    authorId: 'kolper-editorial-desk',
+    evaluationBasis: 'template',
     tags: ['wireless', 'bluetooth', '2.4ghz', 'wired', 'buying guide', 'kết nối'],
     sections: [
       {

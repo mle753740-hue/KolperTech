@@ -42,10 +42,40 @@ export interface ComparisonList {
   limitations: { text: BilingualText; evidence?: EvidenceType }[];
 }
 
+export type EvaluationBasis = 'hands_on_tested' | 'research_based' | 'template';
+
+export type ReferenceSourceType =
+  | 'manufacturer_spec'
+  | 'technical_standard'
+  | 'independent_research'
+  | 'direct_measurement'
+  | 'placeholder';
+
+export interface AuthorProfile {
+  id: string;
+  name: string;
+  role: BilingualText;
+  bio: BilingualText;
+  isInstitutional: boolean;
+  disclosure: BilingualText;
+}
+
+export interface EvaluationCriterion {
+  label: BilingualText;
+  focus: BilingualText;
+  basisNote: BilingualText;
+}
+
 export interface ReferenceItem {
   id: string;
   title: BilingualText;
   source: string;
+  publisher?: string;
+  publishedDate?: BilingualText;
+  accessedDate?: BilingualText;
+  url?: string;
+  sourceType?: ReferenceSourceType;
+  isPlaceholder?: boolean;
   note: BilingualText;
 }
 
@@ -72,6 +102,7 @@ export interface Article {
   category: ReviewCategory;
   featured?: boolean;
   isTemplate?: boolean;
+  evaluationBasis?: EvaluationBasis;
   image?: string;
   diagramType?: 'keyboard-blueprint' | 'latency-wave' | 'acoustic-curve' | 'usb-topology' | 'display-matrix' | 'cable-spec';
   imageAlt: BilingualText;
@@ -80,9 +111,12 @@ export interface Article {
   subtitle: BilingualText;
   summary: BilingualText;
   publishedDate: BilingualText;
+  updatedDate?: BilingualText;
   readingTimeMinutes: number;
   author: string;
+  authorId?: string;
   statusNote?: BilingualText;
+  references?: ReferenceItem[];
   tags: string[];
   sections: ArticleSection[];
 }

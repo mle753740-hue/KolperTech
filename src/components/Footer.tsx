@@ -1,5 +1,5 @@
 import { Check, Copy } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Language, PageRoute, ReviewCategory } from '../data/types';
 import { BRAND_NAME, PUBLICATION_EMAIL, UI_STRINGS } from '../data/uiStrings';
 
@@ -19,17 +19,40 @@ const CATEGORIES: ReviewCategory[] = [
 ];
 
 export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const resetTimerRef = useRef<number | null>(null);
+
+  const scheduleReset = () => {
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+    }
+    resetTimerRef.current = window.setTimeout(() => {
+      setCopyStatus('idle');
+      resetTimerRef.current = null;
+    }, 2400);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
+    if (!navigator.clipboard?.writeText) {
+      setCopyStatus('error');
+      scheduleReset();
+      return;
+    }
     try {
       await navigator.clipboard.writeText(PUBLICATION_EMAIL);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
+      setCopyStatus('copied');
     } catch {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
+      setCopyStatus('error');
     }
+    scheduleReset();
   };
 
   return (
@@ -68,15 +91,20 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 aria-label={UI_STRINGS.common.copyEmail[language]}
               >
                 <span>{PUBLICATION_EMAIL}</span>
-                {copied ? (
+                {copyStatus === 'copied' ? (
                   <Check className="w-3.5 h-3.5 text-[#E5E5E2]" strokeWidth={1.75} />
                 ) : (
                   <Copy className="w-3.5 h-3.5 text-[#A6A6A0]" strokeWidth={1.5} />
                 )}
               </button>
-              {copied && (
+              {copyStatus === 'copied' && (
                 <p className="mt-2 text-[12px] text-[#C8CACF]" role="status">
                   {UI_STRINGS.common.emailCopied[language]}
+                </p>
+              )}
+              {copyStatus === 'error' && (
+                <p className="mt-2 text-[12px] text-[#C8CACF]" role="status">
+                  {UI_STRINGS.common.emailCopyFailed[language]}
                 </p>
               )}
             </div>

@@ -1,5 +1,7 @@
 import type { Article, Language } from '../data/types';
 import { UI_STRINGS } from '../data/uiStrings';
+import { estimateReadingTime } from '../lib/editorialUtils';
+import { EvaluationBasisNote } from './ArticleCredibility';
 import { EditorialMedia } from './EditorialMedia';
 
 interface ArticleCardProps {
@@ -16,6 +18,8 @@ export function ArticleCard({
   variant = 'default',
 }: ArticleCardProps) {
   const categoryLabel = UI_STRINGS.categories[article.category][language];
+  const resolvedBasis = article.evaluationBasis ?? (article.isTemplate ? 'template' : undefined);
+  const readingMinutes = estimateReadingTime(article, language);
 
   if (variant === 'compact') {
     return (
@@ -32,8 +36,14 @@ export function ArticleCard({
               <span>{article.publishedDate[language]}</span>
               <span aria-hidden="true">·</span>
               <span>
-                {article.readingTimeMinutes} {UI_STRINGS.common.minRead[language]}
+                ~{readingMinutes} {UI_STRINGS.common.minRead[language]}
               </span>
+              {resolvedBasis && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <EvaluationBasisNote basis={resolvedBasis} language={language} compact />
+                </>
+              )}
             </div>
             <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#17191D] group-hover:underline underline-offset-4 decoration-[#A6A6A0] transition-colors">
               {article.title[language]}
@@ -73,7 +83,7 @@ export function ArticleCard({
           <span>{article.publishedDate[language]}</span>
           <span aria-hidden="true">·</span>
           <span>
-            {article.readingTimeMinutes} {UI_STRINGS.common.minRead[language]}
+            ~{readingMinutes} {UI_STRINGS.common.minRead[language]}
           </span>
         </div>
 
@@ -89,10 +99,8 @@ export function ArticleCard({
           <span className="font-medium text-[#17191D]">
             {UI_STRINGS.common.readArticle[language]} →
           </span>
-          {article.isTemplate && (
-            <span className="text-[11px] font-mono text-[#5C6066] whitespace-nowrap">
-              {language === 'en' ? 'Template' : 'Khung mẫu'}
-            </span>
+          {resolvedBasis && (
+            <EvaluationBasisNote basis={resolvedBasis} language={language} compact />
           )}
         </div>
       </button>
