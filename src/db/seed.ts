@@ -3,6 +3,7 @@ import { eq, and } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 import * as schema from './schema.ts';
+import { buildPoolConfig } from './config.ts';
 import { COMPARISON_PRODUCTS } from '../data/products.ts';
 import type { ComparisonProduct } from '../data/types.ts';
 
@@ -122,52 +123,95 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-// Chỉ trích xuất giá trị số khi chuỗi nguồn ghi tường minh và duy nhất (không suy đoán)
-function parseDisplaySizeInches(text?: string | null): string | null {
+// Chỉ trích xuất giá trị số khi chuỗi nguồn có căn cứ rõ ràng; tuyệt đối không suy đoán cho model nhiều cấu hình
+export function parseDisplaySizeInches(text?: string | null): string | null {
   if (!text) return null;
   const match = text.match(/(\d{2}(?:\.\d{1,2})?)\s*(?:-?\s*inch|"|″|in\b)/i);
   return match ? Number(match[1]).toFixed(2) : null;
 }
 
-function parseExactSingleRefreshHz(text?: string | null): number | null {
+/**
+ * Lấy tần số quét số (Hz). Với màn hình biến thiên (ví dụ "48–120 Hz" hoặc "adaptive up to 120 Hz"),
+ * lưu giá trị tối đa công bố tường minh để phục vụ lọc; chuỗi hiển thị gốc vẫn giữ nguyên không đổi.
+ */
+export function parseExactSingleRefreshHz(text?: string | null): number | null {
   if (!text) return null;
-  // Bỏ qua nếu có dải tần số động hoặc nhiều giá trị (ví dụ "48–120 Hz" lấy max rõ ràng? Không — giữ null nếu mơ hồ)
-  if (/[-–]|up to|tối đa/i.test(text)) return null;
-  const match = text.match(/^\s*(\d{2,3})\s*Hz/i);
-  return match ? Number(match[1]) : null;
+  // Loại trừ các chuỗi mô tả nhiều tùy chọn màn hình không xác định SKU
+  if (/\b(?:varies by|tùy theo|configurable|tùy chọn)\b/i.test(text)) return null;
+
+  const rangeMatch = text.match(/\b(\d{2,3})\s*[-–]\s*(\d{2,3})\s*Hz\b/i);
+  if (rangeMatch) return Number(rangeMatch[2]);
+
+  const upToMatch = text.match(/\b(?:up to|tối đa)\s*(\d{2,3})\s*Hz\b/i);
+  if (upToMatch) return Number(upToMatch[1]);
+
+  const singleMatch = text.match(/^\s*(\d{2,3})\s*Hz\b/i);
+  return singleMatch ? Number(singleMatch[1]) : null;
 }
 
-function parseExactSingleWeightG(text?: string | null): number | null {
+/**
+ * Lấy trọng lượng (gram). Cho phép tiền tố "Approx." / "Starting at" khi chỉ có MỘT con số duy nhất;
+ * giữ NULL nếu là khoảng giá trị (ví dụ "1.2–1.4 kg") hoặc phụ thuộc cấu hình không xác định.
+ */
+export function parseExactSingleWeightG(text?: string | null): number | null {
   if (!text) return null;
-  // Chỉ lấy nếu bắt đầu trực tiếp bằng con số trọng lượng (tránh khoảng "1.2–1.4 kg")
-  if (/starting|từ|approx|khoảng|[-–]/i.test(text)) return null;
-  const kgMatch = text.match(/^\s*(\d+(?:\.\d{1,3})?)\s*kg\b/i);
+  if (/\b(?:varies by|tùy theo)\b/i.test(text)) return null;
+  // Chặn khoảng trọng lượng (ví dụ "1.2–1.4 kg" hoặc "1200-1400 g")
+  if (/\d+(?:\.\d+)?\s*(?:kg|g)?\s*[-–]\s*\d+(?:\.\d+)?\s*(?:kg|g)\b/i.test(text)) return null;
+
+  const normalized = text
+    .trim()
+    .replace(/^(?:approx\.?|approximately|starting at|khoảng|từ)\s+/i, '');
+
+  const kgMatch = normalized.match(/^(\d+(?:\.\d{1,3})?)\s*kg\b/i);
   if (kgMatch) return Math.round(Number(kgMatch[1]) * 1000);
-  const gMatch = text.match(/^\s*(\d{3,4})\s*g\b/i);
+
+  const gMatch = normalized.match(/^(\d{3,4})\s*g\b/i);
   return gMatch ? Number(gMatch[1]) : null;
 }
 
-function parseExactBatteryWh(text?: string | null): string | null {
+export function parseExactBatteryWh(text?: string | null): string | null {
   if (!text) return null;
   const match = text.match(/(\d{2,3}(?:\.\d{1,2})?)\s*Wh\b/i);
   return match ? Number(match[1]).toFixed(2) : null;
 }
 
-function parseExactRamGb(text?: string | null): number | null {
+/**
+ * Lấy dung lượng RAM (GB) khi SKU chỉ có MỘT mức dung lượng duy nhất.
+ * Không loại bỏ chuỗi chỉ vì tên chuẩn RAM chứa dấu gạch nối (ví dụ LPDDR5X-8533, LPDDR5x-8448).
+ * Giữ NULL với các model liệt kê nhiều tùy chọn RAM (configurable, varies by, up to, "16 GB, 24 GB, or 32 GB"...).
+ */
+export function parseExactRamGb(text?: string | null): number | null {
   if (!text) return null;
-  // Bỏ qua nếu liệt kê nhiều tùy chọn (ví dụ "16 GB / 24 GB / 32 GB" hoặc "up to 32 GB")
-  if (/[\/,]|or\b|hoặc|up to|tối đa|[-–]/i.test(text)) return null;
-  const match = text.match(/(\d{1,3})\s*GB\b/i);
-  return match ? Number(match[1]) : null;
+  if (/\b(?:up to|tối đa|configurable|tùy chọn|varies by|tùy theo)\b/i.test(text)) return null;
+
+  // Tìm toàn bộ các giá trị dung lượng GB trong chuỗi (tránh nhầm tốc độ MT/s như LPDDR5X-8533)
+  const sanitized = text.replace(/\b(?:LP)?DDR\d[a-zA-Z]*-\d{3,5}\b/gi, '');
+  const capacityMatches = [...sanitized.matchAll(/\b(\d{1,3})\s*GB\b/gi)];
+  if (capacityMatches.length !== 1) return null;
+
+  // Nếu có thêm mẫu liệt kê như "16 / 32 GB"
+  if (/\b\d{1,3}\s*(?:\/|\bor\b|\bhoặc\b)\s*\d{1,3}\s*GB\b/i.test(sanitized)) return null;
+
+  return Number(capacityMatches[0][1]);
 }
 
-function parseExactStorageGb(text?: string | null): number | null {
+export function parseExactStorageGb(text?: string | null): number | null {
   if (!text) return null;
-  if (/[\/,]|or\b|hoặc|up to|tối đa|[-–]/i.test(text)) return null;
-  const tbMatch = text.match(/(\d+(?:\.\d)?)\s*TB\b/i);
-  if (tbMatch) return Math.round(Number(tbMatch[1]) * 1024);
-  const gbMatch = text.match(/(\d{3,4})\s*GB\b/i);
-  return gbMatch ? Number(gbMatch[1]) : null;
+  if (/\b(?:up to|tối đa|configurable|tùy chọn|varies by|tùy theo)\b/i.test(text)) return null;
+
+  // Loại bỏ ký hiệu chuẩn kích thước SSD như M.2-2280 hoặc PCIe 4.0 x4
+  const sanitized = text.replace(/\bM\.2-\d{4}\b/gi, '');
+  const tbMatches = [...sanitized.matchAll(/\b(\d+(?:\.\d)?)\s*TB\b/gi)];
+  const gbMatches = [...sanitized.matchAll(/\b(\d{3,4})\s*GB\b/gi)];
+
+  if (tbMatches.length + gbMatches.length !== 1) return null;
+  if (/\b\d+(?:\.\d)?\s*(?:\/|\bor\b|\bhoặc\b)\s*\d+(?:\.\d)?\s*(?:GB|TB)\b/i.test(sanitized)) {
+    return null;
+  }
+
+  if (tbMatches.length === 1) return Math.round(Number(tbMatches[0][1]) * 1024);
+  return Number(gbMatches[0][1]);
 }
 
 function computeMissingFields(product: ComparisonProduct): string[] {
@@ -189,7 +233,6 @@ function computeMissingFields(product: ComparisonProduct): string[] {
   for (const key of coreKeys) {
     if (!product.specs[key]) missing.push(key);
   }
-  // Các trường chi tiết thuộc nhóm A–J chưa được thu thập trong Phase A luôn ghi nhận minh bạch
   const detailedPendingFields = [
     'cpuCores',
     'cpuThreads',
@@ -214,16 +257,20 @@ function computeMissingFields(product: ComparisonProduct): string[] {
 }
 
 async function runSeed() {
-  const sqlHost = process.env['SQL_HOST'];
-  const sqlDbName = process.env['SQL_DB_NAME'];
-  const user = process.env['SQL_ADMIN_USER'] ?? process.env['SQL_USER'];
-  const password = process.env['SQL_ADMIN_PASSWORD'] ?? process.env['SQL_PASSWORD'];
+  const adminUser = process.env['SQL_ADMIN_USER']?.trim();
+  const adminPassword = process.env['SQL_ADMIN_PASSWORD'];
 
-  if (!sqlHost || !sqlDbName || !user || !password) {
-    throw new Error('Missing SQL_HOST, SQL_DB_NAME, SQL_USER/SQL_ADMIN_USER, or password.');
+  if (!process.env['DATABASE_URL'] && (!process.env['SQL_HOST'] || !process.env['SQL_DB_NAME'])) {
+    throw new Error('Missing DATABASE_URL or SQL_HOST/SQL_DB_NAME.');
   }
 
-  const pool = new Pool({ host: sqlHost, database: sqlDbName, user, password, max: 4 });
+  const pool = new Pool(
+    buildPoolConfig({
+      ...(adminUser ? { user: adminUser } : {}),
+      ...(adminPassword ? { password: adminPassword } : {}),
+      max: 4,
+    })
+  );
   const db = drizzle(pool, { schema });
 
   const realLaptops = COMPARISON_PRODUCTS.filter(
@@ -233,6 +280,7 @@ async function runSeed() {
   let migratedCount = 0;
   let sourcesUpserted = 0;
   let citationsInserted = 0;
+  let numericSpecsSynced = 0;
 
   try {
     for (const laptop of realLaptops) {
@@ -352,6 +400,13 @@ async function runSeed() {
       if (!configRow) throw new Error(`Failed to resolve laptop config row for ${laptop.id}`);
 
       const s = laptop.specs;
+      const parsedRamGb = parseExactRamGb(s.ram?.en);
+      const parsedStorageGb = parseExactStorageGb(s.storage?.en);
+      const parsedDisplayIn = parseDisplaySizeInches(s.displaySize?.en);
+      const parsedRefreshHz = parseExactSingleRefreshHz(s.refreshRate?.en);
+      const parsedBatteryWh = parseExactBatteryWh(s.battery?.en);
+      const parsedWeightG = parseExactSingleWeightG(s.weight?.en);
+
       await db
         .insert(schema.laptopSpecs)
         .values({
@@ -360,26 +415,26 @@ async function runSeed() {
           cpuDisplayVi: s.processor?.vi ?? null,
           gpuDisplayEn: s.graphics?.en ?? null,
           gpuDisplayVi: s.graphics?.vi ?? null,
-          ramCapacityGb: parseExactRamGb(s.ram?.en),
+          ramCapacityGb: parsedRamGb,
           ramDisplayEn: s.ram?.en ?? null,
           ramDisplayVi: s.ram?.vi ?? null,
-          storageCapacityGb: parseExactStorageGb(s.storage?.en),
+          storageCapacityGb: parsedStorageGb,
           storageDisplayEn: s.storage?.en ?? null,
           storageDisplayVi: s.storage?.vi ?? null,
-          displaySizeIn: parseDisplaySizeInches(s.displaySize?.en),
+          displaySizeIn: parsedDisplayIn,
           displaySizeEn: s.displaySize?.en ?? null,
           displaySizeVi: s.displaySize?.vi ?? null,
           resolutionEn: s.resolution?.en ?? null,
           resolutionVi: s.resolution?.vi ?? null,
           displayTechEn: s.displayTech?.en ?? null,
           displayTechVi: s.displayTech?.vi ?? null,
-          refreshRateHz: parseExactSingleRefreshHz(s.refreshRate?.en),
+          refreshRateHz: parsedRefreshHz,
           refreshRateEn: s.refreshRate?.en ?? null,
           refreshRateVi: s.refreshRate?.vi ?? null,
-          batteryCapacityWh: parseExactBatteryWh(s.battery?.en),
+          batteryCapacityWh: parsedBatteryWh,
           batteryEn: s.battery?.en ?? null,
           batteryVi: s.battery?.vi ?? null,
-          weightG: parseExactSingleWeightG(s.weight?.en),
+          weightG: parsedWeightG,
           weightEn: s.weight?.en ?? null,
           weightVi: s.weight?.vi ?? null,
           connectivityEn: s.connectivity?.en ?? null,
@@ -396,7 +451,20 @@ async function runSeed() {
           advantagesJson: laptop.advantages,
           limitationsJson: laptop.limitations,
         })
-        .onConflictDoNothing({ target: schema.laptopSpecs.configurationId });
+        .onConflictDoUpdate({
+          target: schema.laptopSpecs.configurationId,
+          // Đồng bộ idempotent riêng các cột số dẫn xuất từ chuỗi nguồn gốc (không đụng tới thông số chi tiết chưa xác minh hay SKU)
+          set: {
+            ramCapacityGb: parsedRamGb,
+            storageCapacityGb: parsedStorageGb,
+            displaySizeIn: parsedDisplayIn,
+            refreshRateHz: parsedRefreshHz,
+            batteryCapacityWh: parsedBatteryWh,
+            weightG: parsedWeightG,
+            updatedAt: new Date(),
+          },
+        });
+      numericSpecsSynced += 1;
 
       // Ghi nhận toàn bộ nguồn tham khảo chính thức và trích dẫn trường
       for (const src of laptop.verification?.sources ?? []) {
@@ -440,7 +508,7 @@ async function runSeed() {
         }
       }
 
-      // Ghi nhận nguồn hình ảnh chính thức nếu có
+      // Ghi nhận nguồn hình ảnh chính thức nếu có (tính đủ vào tổng citationsInserted)
       if (laptop.imageSource) {
         await db
           .insert(schema.sources)
@@ -459,7 +527,8 @@ async function runSeed() {
           .where(eq(schema.sources.url, laptop.imageSource.sourceUrl))
           .limit(1);
         if (imgSrcRow) {
-          await db
+          sourcesUpserted += 1;
+          const insertedImg = await db
             .insert(schema.specCitations)
             .values({
               entityType: 'laptop_model',
@@ -476,11 +545,13 @@ async function runSeed() {
                 schema.specCitations.fieldName,
                 schema.specCitations.sourceId,
               ],
-            });
+            })
+            .returning();
+          citationsInserted += insertedImg.length;
         }
       }
 
-      // Lưu lịch sử migrate ban đầu (idempotent: chỉ ghi nếu chưa có log migration cho cấu hình này)
+      // Lưu lịch sử migrate ban đầu (idempotent)
       const existingHistory = await db
         .select({ id: schema.changeHistory.id })
         .from(schema.changeHistory)
@@ -512,6 +583,7 @@ async function runSeed() {
       JSON.stringify({
         ok: true,
         migratedLaptops: migratedCount,
+        numericSpecsSynced,
         sourcesReferenced: sourcesUpserted,
         citationsInserted,
       })

@@ -549,7 +549,7 @@ export function HomePage({
         </div>
       </RevealSection>
 
-      {/* 4. PRODUCT DISCOVERY – Chỉ mục 6 danh mục thiết bị với ảnh tinh tế và điều hướng trực tiếp */}
+      {/* 4. PRODUCT DISCOVERY – Chỉ mục 4 danh mục thiết bị chính thức với ảnh tinh tế và điều hướng trực tiếp */}
       <RevealSection className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E5E5E2] mb-10">
           <div>
@@ -565,7 +565,7 @@ export function HomePage({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-0 border-b border-[#E5E5E2]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-0 border-b border-[#E5E5E2]">
           {DISCOVERY_CATEGORIES.map((category) => (
             <button
               key={category.id}

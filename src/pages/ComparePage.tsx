@@ -999,7 +999,15 @@ export function ComparePage({
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div
+                className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${
+                  selectedProducts.length === 4
+                    ? 'xl:grid-cols-4'
+                    : selectedProducts.length === 2
+                      ? 'lg:grid-cols-2'
+                      : 'lg:grid-cols-3'
+                }`}
+              >
                 {selectedProducts.map((product) => {
                   const sources = product.verification?.sources ?? [];
                   return (

@@ -19,6 +19,7 @@ import {
 } from './schema.ts';
 
 export type OfficialProductCategory = 'laptops' | 'smartphones' | 'headphones' | 'keyboards';
+export type SupportedLang = 'en' | 'vi';
 
 export interface ProductListParams {
   category?: OfficialProductCategory;
@@ -145,26 +146,36 @@ export async function listLaptops(params: ProductListParams) {
 
     const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
 
-    let orderByExpr;
+    // Đưa giá trị NULL xuống cuối danh sách cho mọi kiểu sắp xếp theo trường có thể trống
+    let orderByExprs: SQL[];
     switch (params.sort) {
       case 'name_desc':
-        orderByExpr = desc(laptopConfigurations.configLabel);
+        orderByExprs = [desc(laptopConfigurations.configLabel)];
         break;
       case 'year_desc':
-        orderByExpr = desc(laptopModels.releaseYear);
+        orderByExprs = [
+          sql`${laptopModels.releaseYear} DESC NULLS LAST`,
+          asc(laptopConfigurations.configLabel),
+        ];
         break;
       case 'weight_asc':
-        orderByExpr = asc(laptopSpecs.weightG);
+        orderByExprs = [
+          sql`${laptopSpecs.weightG} ASC NULLS LAST`,
+          asc(laptopConfigurations.configLabel),
+        ];
         break;
       case 'ram_desc':
-        orderByExpr = desc(laptopSpecs.ramCapacityGb);
+        orderByExprs = [
+          sql`${laptopSpecs.ramCapacityGb} DESC NULLS LAST`,
+          asc(laptopConfigurations.configLabel),
+        ];
         break;
       case 'updated_desc':
-        orderByExpr = desc(laptopConfigurations.updatedAt);
+        orderByExprs = [desc(laptopConfigurations.updatedAt), asc(laptopConfigurations.configLabel)];
         break;
       case 'name_asc':
       default:
-        orderByExpr = asc(laptopConfigurations.configLabel);
+        orderByExprs = [asc(laptopConfigurations.configLabel)];
         break;
     }
 
@@ -244,7 +255,7 @@ export async function listLaptops(params: ProductListParams) {
       .innerJoin(brands, eq(laptopConfigurations.brandId, brands.id))
       .leftJoin(laptopSpecs, eq(laptopSpecs.configurationId, laptopConfigurations.id))
       .where(whereClause)
-      .orderBy(orderByExpr)
+      .orderBy(...orderByExprs)
       .limit(params.limit)
       .offset(params.offset);
 
@@ -268,6 +279,7 @@ export async function listCatalogProducts(params: ProductListParams) {
     if (params.series) conditions.push(eq(productSeries.slug, params.series));
     if (params.status) conditions.push(eq(catalogConfigurations.verificationStatus, params.status));
     if (params.market) conditions.push(eq(catalogConfigurations.marketCode, params.market.toUpperCase()));
+    if (params.releaseYear) conditions.push(eq(catalogModels.releaseYear, params.releaseYear));
     if (params.q && params.q.trim().length > 0) {
       const pattern = `%${params.q.trim()}%`;
       conditions.push(
@@ -282,6 +294,26 @@ export async function listCatalogProducts(params: ProductListParams) {
     }
 
     const whereClause = and(...conditions);
+
+    let orderByExprs: SQL[];
+    switch (params.sort) {
+      case 'name_desc':
+        orderByExprs = [desc(catalogConfigurations.configLabel)];
+        break;
+      case 'year_desc':
+        orderByExprs = [
+          sql`${catalogModels.releaseYear} DESC NULLS LAST`,
+          asc(catalogConfigurations.configLabel),
+        ];
+        break;
+      case 'updated_desc':
+        orderByExprs = [desc(catalogConfigurations.updatedAt), asc(catalogConfigurations.configLabel)];
+        break;
+      case 'name_asc':
+      default:
+        orderByExprs = [asc(catalogConfigurations.configLabel)];
+        break;
+    }
 
     const [countResult] = await db
       .select({ total: sql<number>`count(*)::int` })
@@ -323,7 +355,7 @@ export async function listCatalogProducts(params: ProductListParams) {
       .innerJoin(productSeries, eq(catalogModels.seriesId, productSeries.id))
       .innerJoin(brands, eq(catalogConfigurations.brandId, brands.id))
       .where(whereClause)
-      .orderBy(asc(catalogConfigurations.configLabel))
+      .orderBy(...orderByExprs)
       .limit(params.limit)
       .offset(params.offset);
 
@@ -341,7 +373,6 @@ export async function listCatalogProducts(params: ProductListParams) {
 
 export async function getProductDetailBySlug(slug: string) {
   try {
-    // 1. Thử tìm trong bảng laptop trước
     const [laptopRow] = await db
       .select({
         configuration: laptopConfigurations,
@@ -359,53 +390,54 @@ export async function getProductDetailBySlug(slug: string) {
       .limit(1);
 
     if (laptopRow) {
-      const citations = await db
-        .select({
-          fieldName: specCitations.fieldName,
-          verifiedAt: specCitations.verifiedAt,
-          note: specCitations.note,
-          sourceName: sources.sourceName,
-          sourceUrl: sources.url,
-          sourceType: sources.sourceType,
-          publisher: sources.publisher,
-        })
-        .from(specCitations)
-        .innerJoin(sources, eq(specCitations.sourceId, sources.id))
-        .where(
-          or(
+      // Chạy song song 3 truy vấn phụ để giảm độ trễ phản hồi
+      const [citations, prices, history] = await Promise.all([
+        db
+          .select({
+            fieldName: specCitations.fieldName,
+            verifiedAt: specCitations.verifiedAt,
+            note: specCitations.note,
+            sourceName: sources.sourceName,
+            sourceUrl: sources.url,
+            sourceType: sources.sourceType,
+            publisher: sources.publisher,
+          })
+          .from(specCitations)
+          .innerJoin(sources, eq(specCitations.sourceId, sources.id))
+          .where(
+            or(
+              and(
+                eq(specCitations.entityType, 'laptop_configuration'),
+                eq(specCitations.entityId, laptopRow.configuration.id)
+              ),
+              and(
+                eq(specCitations.entityType, 'laptop_model'),
+                eq(specCitations.entityId, laptopRow.model.id)
+              )
+            )
+          ),
+        db
+          .select()
+          .from(priceObservations)
+          .where(
             and(
-              eq(specCitations.entityType, 'laptop_configuration'),
-              eq(specCitations.entityId, laptopRow.configuration.id)
-            ),
-            and(
-              eq(specCitations.entityType, 'laptop_model'),
-              eq(specCitations.entityId, laptopRow.model.id)
+              eq(priceObservations.entityType, 'laptop_configuration'),
+              eq(priceObservations.entityId, laptopRow.configuration.id)
             )
           )
-        );
-
-      const prices = await db
-        .select()
-        .from(priceObservations)
-        .where(
-          and(
-            eq(priceObservations.entityType, 'laptop_configuration'),
-            eq(priceObservations.entityId, laptopRow.configuration.id)
+          .orderBy(desc(priceObservations.observedAt)),
+        db
+          .select()
+          .from(changeHistory)
+          .where(
+            and(
+              eq(changeHistory.entityType, 'laptop_configuration'),
+              eq(changeHistory.entityId, laptopRow.configuration.id)
+            )
           )
-        )
-        .orderBy(desc(priceObservations.observedAt));
-
-      const history = await db
-        .select()
-        .from(changeHistory)
-        .where(
-          and(
-            eq(changeHistory.entityType, 'laptop_configuration'),
-            eq(changeHistory.entityId, laptopRow.configuration.id)
-          )
-        )
-        .orderBy(desc(changeHistory.changedAt))
-        .limit(20);
+          .orderBy(desc(changeHistory.changedAt))
+          .limit(20),
+      ]);
 
       return {
         category: 'laptops' as OfficialProductCategory,
@@ -420,7 +452,6 @@ export async function getProductDetailBySlug(slug: string) {
       };
     }
 
-    // 2. Tìm trong catalog 3 danh mục còn lại với bảng specs chuyên biệt
     const [catalogRow] = await db
       .select({
         configuration: catalogConfigurations,
@@ -581,7 +612,7 @@ export async function listConfigurations(params: {
   }
 }
 
-export async function compareLaptopSlugs(slugs: string[]) {
+export async function compareLaptopSlugs(slugs: string[], lang: SupportedLang = 'en') {
   try {
     const rows = await db
       .select({
@@ -600,34 +631,116 @@ export async function compareLaptopSlugs(slugs: string[]) {
 
     const mapBySlug = new Map(rows.map((r) => [r.configuration.slug, r]));
     const ordered = slugs.map((slug) => mapBySlug.get(slug)).filter(Boolean) as typeof rows;
+    const missingSlugs = slugs.filter((slug) => !mapBySlug.has(slug));
 
-    const compareFields = [
-      'cpuDisplayEn',
-      'gpuDisplayEn',
-      'ramDisplayEn',
-      'storageDisplayEn',
-      'displaySizeEn',
-      'resolutionEn',
-      'displayTechEn',
-      'refreshRateEn',
-      'batteryEn',
-      'weightEn',
-      'connectivityEn',
-      'osEn',
-    ] as const;
+    // Batch query citations + sources cho toàn bộ sản phẩm trong 1 truy vấn duy nhất (tránh N+1)
+    const configIds = ordered.map((r) => r.configuration.id);
+    const modelIds = Array.from(new Set(ordered.map((r) => r.model.id)));
 
-    const differences = compareFields.map((field) => {
-      const values = ordered.map((row) => row.specs?.[field] ?? null);
+    const citationRows =
+      configIds.length > 0
+        ? await db
+            .select({
+              entityType: specCitations.entityType,
+              entityId: specCitations.entityId,
+              fieldName: specCitations.fieldName,
+              verifiedAt: specCitations.verifiedAt,
+              note: specCitations.note,
+              sourceId: sources.id,
+              sourceName: sources.sourceName,
+              sourceUrl: sources.url,
+              sourceType: sources.sourceType,
+              publisher: sources.publisher,
+            })
+            .from(specCitations)
+            .innerJoin(sources, eq(specCitations.sourceId, sources.id))
+            .where(
+              or(
+                and(
+                  eq(specCitations.entityType, 'laptop_configuration'),
+                  inArray(specCitations.entityId, configIds)
+                ),
+                and(
+                  eq(specCitations.entityType, 'laptop_model'),
+                  inArray(specCitations.entityId, modelIds)
+                )
+              )
+            )
+        : [];
+
+    const citationsByConfig = new Map<number, typeof citationRows>();
+    const citationsByModel = new Map<number, typeof citationRows>();
+    for (const c of citationRows) {
+      if (c.entityType === 'laptop_configuration') {
+        const list = citationsByConfig.get(c.entityId) ?? [];
+        list.push(c);
+        citationsByConfig.set(c.entityId, list);
+      } else if (c.entityType === 'laptop_model') {
+        const list = citationsByModel.get(c.entityId) ?? [];
+        list.push(c);
+        citationsByModel.set(c.entityId, list);
+      }
+    }
+
+    const enrichedItems = ordered.map((row) => {
+      const mergedCitations = [
+        ...(citationsByConfig.get(row.configuration.id) ?? []),
+        ...(citationsByModel.get(row.model.id) ?? []),
+      ];
+      return {
+        ...row,
+        citations: mergedCitations,
+      };
+    });
+
+    const compareFieldDefs =
+      lang === 'vi'
+        ? ([
+            { key: 'processor', specCol: 'cpuDisplayVi' },
+            { key: 'graphics', specCol: 'gpuDisplayVi' },
+            { key: 'ram', specCol: 'ramDisplayVi' },
+            { key: 'storage', specCol: 'storageDisplayVi' },
+            { key: 'displaySize', specCol: 'displaySizeVi' },
+            { key: 'resolution', specCol: 'resolutionVi' },
+            { key: 'displayTech', specCol: 'displayTechVi' },
+            { key: 'refreshRate', specCol: 'refreshRateVi' },
+            { key: 'battery', specCol: 'batteryVi' },
+            { key: 'weight', specCol: 'weightVi' },
+            { key: 'connectivity', specCol: 'connectivityVi' },
+            { key: 'os', specCol: 'osVi' },
+          ] as const)
+        : ([
+            { key: 'processor', specCol: 'cpuDisplayEn' },
+            { key: 'graphics', specCol: 'gpuDisplayEn' },
+            { key: 'ram', specCol: 'ramDisplayEn' },
+            { key: 'storage', specCol: 'storageDisplayEn' },
+            { key: 'displaySize', specCol: 'displaySizeEn' },
+            { key: 'resolution', specCol: 'resolutionEn' },
+            { key: 'displayTech', specCol: 'displayTechEn' },
+            { key: 'refreshRate', specCol: 'refreshRateEn' },
+            { key: 'battery', specCol: 'batteryEn' },
+            { key: 'weight', specCol: 'weightEn' },
+            { key: 'connectivity', specCol: 'connectivityEn' },
+            { key: 'os', specCol: 'osEn' },
+          ] as const);
+
+    const differences = compareFieldDefs.map(({ key, specCol }) => {
+      const values = ordered.map((row) => row.specs?.[specCol] ?? null);
       const present = values.filter((v): v is string => typeof v === 'string' && v.trim().length > 0);
       const unique = new Set(present.map((v) => v.trim().toLowerCase()));
       let state: 'identical' | 'different' | 'partial_missing' | 'all_missing';
       if (present.length === 0) state = 'all_missing';
       else if (present.length < values.length) state = 'partial_missing';
       else state = unique.size > 1 ? 'different' : 'identical';
-      return { field, state, values };
+      return { field: key, state, values };
     });
 
-    return { items: ordered, differences };
+    return {
+      lang,
+      items: enrichedItems,
+      differences,
+      missingSlugs,
+    };
   } catch (error) {
     console.error('Failed to compare laptops:', error);
     throw new Error(DB_GENERIC_ERROR, { cause: error });
@@ -689,8 +802,7 @@ export async function createLaptopConfiguration(
         .limit(1);
 
       if (duplicate.length > 0) {
-        const err = new Error('DUPLICATE_SKU');
-        throw err;
+        throw new Error('DUPLICATE_SKU');
       }
 
       await tx
@@ -718,6 +830,11 @@ export async function createLaptopConfiguration(
         .limit(1);
       if (!seriesRow) throw new Error('Series resolution failed');
 
+      // Bảo đảm nhất quán brand_id & category giữa series và cấu hình
+      if (seriesRow.brandId !== brandRow.id || seriesRow.category !== 'laptops') {
+        throw new Error('CONSISTENCY_CONFLICT');
+      }
+
       await tx
         .insert(laptopModels)
         .values({
@@ -737,6 +854,11 @@ export async function createLaptopConfiguration(
         .where(eq(laptopModels.slug, payload.modelSlug))
         .limit(1);
       if (!modelRow) throw new Error('Model resolution failed');
+
+      // Nếu model đã tồn tại, bắt buộc cùng series/brand/category
+      if (modelRow.seriesId !== seriesRow.id) {
+        throw new Error('CONSISTENCY_CONFLICT');
+      }
 
       const [created] = await tx
         .insert(laptopConfigurations)
@@ -769,6 +891,57 @@ export async function createLaptopConfiguration(
 
       await tx.insert(laptopSpecs).values({ configurationId: created.id });
 
+      // Ghi nhận nguồn và citation trong CÙNG transaction để đảm bảo rollback nếu lỗi
+      let citationRecord: { sourceId: number; url: string; verifiedAt: string } | null = null;
+      if (payload.officialSourceUrl) {
+        const verifiedDate = payload.verifiedAt ?? new Date().toISOString().slice(0, 10);
+        const sourceName =
+          payload.officialSourceName?.trim() || `${brandRow.name} Official Specification`;
+
+        await tx
+          .insert(sources)
+          .values({
+            sourceName,
+            url: payload.officialSourceUrl,
+            sourceType: 'manufacturer',
+            publisher: brandRow.name,
+            lastCheckedAt: verifiedDate,
+          })
+          .onConflictDoNothing({ target: sources.url });
+
+        const [sourceRow] = await tx
+          .select()
+          .from(sources)
+          .where(eq(sources.url, payload.officialSourceUrl))
+          .limit(1);
+        if (!sourceRow) throw new Error('Source resolution failed');
+
+        await tx
+          .insert(specCitations)
+          .values({
+            entityType: 'laptop_configuration',
+            entityId: created.id,
+            fieldName: 'official_record',
+            sourceId: sourceRow.id,
+            verifiedAt: verifiedDate,
+            note: 'Created with official source via Admin API',
+          })
+          .onConflictDoNothing({
+            target: [
+              specCitations.entityType,
+              specCitations.entityId,
+              specCitations.fieldName,
+              specCitations.sourceId,
+            ],
+          });
+
+        citationRecord = {
+          sourceId: sourceRow.id,
+          url: sourceRow.url,
+          verifiedAt: verifiedDate,
+        };
+      }
+
       await tx.insert(changeHistory).values({
         entityType: 'laptop_configuration',
         entityId: created.id,
@@ -778,15 +951,17 @@ export async function createLaptopConfiguration(
           modelNumber: payload.modelNumber,
           sku: payload.sku,
           marketCode: payload.marketCode,
+          sourceUrl: payload.officialSourceUrl ?? null,
         }),
-        reason: 'Created via API',
+        sourceId: citationRecord?.sourceId ?? null,
+        reason: 'Created via Admin API',
         changedBy: actorEmail,
       });
 
-      return created;
+      return { configuration: created, citation: citationRecord };
     });
   } catch (error) {
-    if (error instanceof Error && error.message === 'DUPLICATE_SKU') {
+    if (error instanceof Error && (error.message === 'DUPLICATE_SKU' || error.message === 'CONSISTENCY_CONFLICT')) {
       throw error;
     }
     const pgCode =
@@ -797,6 +972,51 @@ export async function createLaptopConfiguration(
       throw new Error('DUPLICATE_SKU', { cause: error });
     }
     console.error('Failed to create laptop configuration:', error);
+    throw new Error(DB_GENERIC_ERROR, { cause: error });
+  }
+}
+
+/**
+ * Xóa cấu hình laptop kèm toàn bộ metadata đa hình (citations, price observations, change history)
+ * trong cùng transaction để không bao giờ để lại bản ghi mồ côi.
+ */
+export async function deleteLaptopConfigurationWithMetadata(configurationId: number) {
+  try {
+    return await db.transaction(async (tx) => {
+      await tx
+        .delete(specCitations)
+        .where(
+          and(
+            eq(specCitations.entityType, 'laptop_configuration'),
+            eq(specCitations.entityId, configurationId)
+          )
+        );
+      await tx
+        .delete(priceObservations)
+        .where(
+          and(
+            eq(priceObservations.entityType, 'laptop_configuration'),
+            eq(priceObservations.entityId, configurationId)
+          )
+        );
+      await tx
+        .delete(changeHistory)
+        .where(
+          and(
+            eq(changeHistory.entityType, 'laptop_configuration'),
+            eq(changeHistory.entityId, configurationId)
+          )
+        );
+
+      const deleted = await tx
+        .delete(laptopConfigurations)
+        .where(eq(laptopConfigurations.id, configurationId))
+        .returning({ id: laptopConfigurations.id, slug: laptopConfigurations.slug });
+
+      return deleted[0] ?? null;
+    });
+  } catch (error) {
+    console.error('Failed to delete laptop configuration with metadata:', error);
     throw new Error(DB_GENERIC_ERROR, { cause: error });
   }
 }
