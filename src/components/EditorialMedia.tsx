@@ -7,6 +7,10 @@ interface EditorialMediaProps {
   alt: string;
   aspectClass?: string;
   className?: string;
+  imgClassName?: string;
+  fit?: 'cover' | 'contain';
+  surfaceClass?: string;
+  paddingClass?: string;
   priority?: boolean;
 }
 
@@ -208,6 +212,10 @@ export function EditorialMedia({
   alt,
   aspectClass = 'aspect-[4/3]',
   className = '',
+  imgClassName = '',
+  fit = 'cover',
+  surfaceClass = 'bg-[#EFEFEC]',
+  paddingClass = '',
   priority = false,
 }: EditorialMediaProps) {
   const [failed, setFailed] = useState(false);
@@ -216,18 +224,25 @@ export function EditorialMedia({
     setFailed(false);
   }, [image]);
 
+  const showImage = Boolean(image && !failed);
+
   return (
     <div
-      className={`relative overflow-hidden bg-[#EFEFEC] border border-[#E5E5E2] ${aspectClass} ${className}`}
+      className={`relative overflow-hidden border border-[#E5E5E2] ${
+        showImage ? surfaceClass : 'bg-[#EFEFEC]'
+      } ${aspectClass} ${showImage ? paddingClass : ''} ${className}`}
     >
-      {image && !failed ? (
+      {showImage ? (
         <img
           src={image}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className="w-full h-full object-cover transition-transform duration-500 ease-out"
+          className={`w-full h-full ${
+            fit === 'contain' ? 'object-contain' : 'object-cover'
+          } transition-transform duration-500 ease-out ${imgClassName}`}
         />
       ) : (
         <TechnicalDiagram type={diagramType ?? 'keyboard-blueprint'} />

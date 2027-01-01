@@ -14,12 +14,10 @@ interface ReviewsPageProps {
 
 const FILTER_CATEGORIES: ('all' | ReviewCategory)[] = [
   'all',
-  'keyboards',
-  'mice',
-  'headphones',
-  'smartphones',
   'laptops',
-  'accessories',
+  'smartphones',
+  'headphones',
+  'keyboards',
 ];
 
 export function ReviewsPage({
@@ -48,8 +46,8 @@ export function ReviewsPage({
         article.title.vi,
         article.summary.en,
         article.summary.vi,
-        UI_STRINGS.categories[article.category].en,
-        UI_STRINGS.categories[article.category].vi,
+        UI_STRINGS.articleTopics[article.category].en,
+        UI_STRINGS.articleTopics[article.category].vi,
         ...article.tags,
       ]
         .join(' ')
@@ -69,10 +67,10 @@ export function ReviewsPage({
         <div className="text-[12px] font-mono text-[#5C6066] mb-3">
           {UI_STRINGS.reviews.eyebrow[language]}
         </div>
-        <h1 className="text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-[#17191D]">
+        <h1 className="font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-[#17191D]">
           {UI_STRINGS.reviews.title[language]}
         </h1>
-        <p className="mt-4 text-[16px] leading-[1.68] text-[#5C6066] max-w-[65ch]">
+        <p className="mt-4 text-[16px] leading-[1.6] text-[#5C6066] max-w-[65ch]">
           {UI_STRINGS.reviews.description[language]}
         </p>
       </header>
@@ -93,7 +91,7 @@ export function ReviewsPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onCategoryChange(category)}
-                className={`px-3 py-1.5 text-[13px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191D] ${
+                className={`px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191D] ${
                   active
                     ? 'bg-[#17191D] text-[#F7F7F5]'
                     : 'text-[#4B4F56] hover:text-[#17191D]'
@@ -149,7 +147,7 @@ export function ReviewsPage({
         </div>
       ) : (
         <div className="py-20 border-t border-[#E5E5E2] text-center">
-          <h2 className="text-[20px] font-semibold text-[#17191D]">
+          <h2 className="font-display text-[20px] font-bold text-[#17191D]">
             {UI_STRINGS.common.noResultsTitle[language]}
           </h2>
           <p className="mt-2 text-[14.5px] text-[#5C6066]">
@@ -158,7 +156,7 @@ export function ReviewsPage({
           <button
             type="button"
             onClick={handleReset}
-            className="mt-6 px-5 py-2.5 text-[13px] font-medium bg-[#17191D] text-[#F7F7F5] hover:bg-[#2A2D33] transition-colors cursor-pointer"
+            className="mt-6 px-5 py-2.5 text-[13px] font-semibold bg-[#17191D] text-[#F7F7F5] hover:bg-[#2A2D33] transition-colors cursor-pointer"
           >
             {UI_STRINGS.common.clearFilters[language]}
           </button>

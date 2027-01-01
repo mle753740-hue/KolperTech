@@ -503,7 +503,7 @@ export const ARTICLES: Article[] = [
     id: 'wireless-mouse-framework',
     slug: 'ergonomic-wireless-mice-review-framework',
     kind: 'review',
-    category: 'mice',
+    category: 'general',
     isTemplate: true,
     image: '/src/assets/images/review_wireless_mouse_1798090870956.jpg',
     imageAlt: {
@@ -849,7 +849,7 @@ export const ARTICLES: Article[] = [
     id: 'accessories-usb-c-guide',
     slug: 'usb-c-cables-hubs-and-power-delivery-framework',
     kind: 'review',
-    category: 'accessories',
+    category: 'general',
     isTemplate: true,
     diagramType: 'cable-spec',
     imageAlt: {
@@ -1167,7 +1167,7 @@ export const ARTICLES: Article[] = [
     id: 'guide-wireless-peripherals',
     slug: 'buying-guide-wireless-peripherals-beyond-spec-sheets',
     kind: 'guide',
-    category: 'accessories',
+    category: 'general',
     diagramType: 'usb-topology',
     imageAlt: {
       en: 'Minimalist signal topology diagram comparing wired USB-C, dedicated 2.4 GHz dongle, and Bluetooth host connections.',

@@ -10,12 +10,10 @@ interface FooterProps {
 }
 
 const CATEGORIES: ReviewCategory[] = [
-  'keyboards',
-  'mice',
-  'headphones',
-  'smartphones',
   'laptops',
-  'accessories',
+  'smartphones',
+  'headphones',
+  'keyboards',
 ];
 
 export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) {
@@ -61,25 +59,20 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#2B2E34]">
           {/* Brand column */}
           <div className="md:col-span-5 space-y-5">
-            <div>
-              <button
-                type="button"
-                onClick={() => onNavigate('home')}
-                aria-label={BRAND_NAME}
-                className="inline-flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F7F5]"
-              >
-                <img
-                  src="/assets/kolper-logo.png"
-                  alt={BRAND_NAME}
-                  width={1092}
-                  height={287}
-                  className="h-[26px] sm:h-[28px] w-auto object-contain select-none"
-                />
-              </button>
-              <p className="mt-2 text-[14px] text-[#C8CACF] tracking-[0.005em]">
-                {UI_STRINGS.tagline[language]}
-              </p>
-            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              aria-label={BRAND_NAME}
+              className="inline-flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7F7F5]"
+            >
+              <img
+                src="/assets/kolper-logo.png"
+                alt={BRAND_NAME}
+                width={1092}
+                height={287}
+                className="h-[26px] sm:h-[28px] w-auto object-contain select-none"
+              />
+            </button>
             <p className="text-[13px] leading-[1.7] text-[#A6A6A0] max-w-sm">
               {UI_STRINGS.footer.commitment[language]}
             </p>

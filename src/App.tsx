@@ -117,15 +117,7 @@ export default function App() {
   // Keep HTML language, localStorage preference, and document title synchronized
   useEffect(() => {
     document.documentElement.lang = language;
-    if (currentPage === 'article' && activeArticle) {
-      document.title = `${activeArticle.title[language]} — ${BRAND_NAME}`;
-    } else if (currentPage === 'article' && !activeArticle) {
-      document.title = `${UI_STRINGS.common.articleNotFoundTitle[language]} — ${BRAND_NAME}`;
-    } else if (currentPage === 'compare') {
-      document.title = `${UI_STRINGS.compare.eyebrow[language]} — ${BRAND_NAME}`;
-    } else {
-      document.title = `${BRAND_NAME} — ${UI_STRINGS.tagline[language]}`;
-    }
+    document.title = 'Kolper Tech Official';
     try {
       window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
     } catch {
@@ -241,6 +233,30 @@ export default function App() {
     setCompareIds(sanitizeCompareIds(nextIds, COMPARISON_PRODUCTS, MAX_COMPARE_PRODUCTS));
   }, []);
 
+  const handleCompareFromHome = useCallback(
+    (productId: string, category: ReviewCategory) => {
+      setCompareCategory(category);
+      setCompareIds((prev) => {
+        const sanitized = sanitizeCompareIds(prev, COMPARISON_PRODUCTS, MAX_COMPARE_PRODUCTS);
+        const sameCategory = sanitized.filter((id) => {
+          const item = COMPARISON_PRODUCTS.find((p) => p.id === id);
+          return item?.category === category;
+        });
+        if (sameCategory.includes(productId)) {
+          return sameCategory;
+        }
+        const next = [productId, ...sameCategory].slice(0, MAX_COMPARE_PRODUCTS);
+        return sanitizeCompareIds(next, COMPARISON_PRODUCTS, MAX_COMPARE_PRODUCTS);
+      });
+      setCurrentPage('compare');
+      setSelectedArticleSlug(null);
+      articleOriginRef.current = null;
+      pushHashRoute(buildHashRoute('compare', { category }));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    []
+  );
+
   const handleSelectArticle = useCallback(
     (article: Article) => {
       if (currentPage === 'home' || currentPage === 'reviews' || currentPage === 'insights') {
@@ -298,6 +314,7 @@ export default function App() {
             language={language}
             onSelectArticle={handleSelectArticle}
             onNavigate={handleNavigate}
+            onCompareProduct={handleCompareFromHome}
           />
         )}
 
@@ -346,31 +363,31 @@ export default function App() {
         {currentPage === 'article' && !activeArticle && (
           <section className="max-w-[760px] mx-auto px-5 sm:px-8 py-24 lg:py-32">
             <div className="text-[12px] font-mono text-[#5C6066] mb-3">404</div>
-            <h1 className="text-[clamp(2rem,3.4vw,2.6rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-[#17191D]">
+            <h1 className="font-display text-[clamp(2rem,3.4vw,2.6rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-[#17191D]">
               {UI_STRINGS.common.articleNotFoundTitle[language]}
             </h1>
-            <p className="mt-4 text-[16px] leading-[1.68] text-[#5C6066] max-w-[58ch]">
+            <p className="mt-4 text-[16px] leading-[1.6] text-[#5C6066] max-w-[58ch]">
               {UI_STRINGS.common.articleNotFoundBody[language]}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => handleNavigate('reviews', 'all')}
-                className="bg-[#17191D] text-[#F7F7F5] px-5 py-2.5 text-[13.5px] font-medium hover:bg-[#2A2D33] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191D]"
+                className="bg-[#17191D] text-[#F7F7F5] px-5 py-2.5 text-[13.5px] font-semibold hover:bg-[#2A2D33] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191D]"
               >
                 {UI_STRINGS.common.viewAllReviews[language]}
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('insights')}
-                className="editorial-link text-[13.5px] font-medium text-[#17191D] py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
+                className="editorial-link text-[13.5px] font-semibold text-[#17191D] py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
               >
                 {UI_STRINGS.common.viewAllInsights[language]}
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('home')}
-                className="editorial-link text-[13.5px] font-medium text-[#5C6066] hover:text-[#17191D] py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
+                className="editorial-link text-[13.5px] font-semibold text-[#5C6066] hover:text-[#17191D] py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
               >
                 {UI_STRINGS.common.backToHome[language]}
               </button>

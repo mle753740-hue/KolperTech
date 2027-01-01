@@ -26,13 +26,24 @@ interface HomePageProps {
   language: Language;
   onSelectArticle: (article: Article) => void;
   onNavigate: (page: PageRoute, category?: 'all' | ReviewCategory) => void;
+  onCompareProduct?: (productId: string, category: ReviewCategory) => void;
 }
 
 const HERO_STUDIO_IMAGE = '/src/assets/images/kolper_hero_studio_1798383285546.jpg';
 
 const EVIDENCE_ORDER: EvidenceType[] = ['verified', 'research', 'tested', 'analysis'];
 
-// Danh mục khám phá sản phẩm theo đúng 6 nhóm phần cứng của Kolper
+// 6 mẫu laptop thật có ảnh chính thức từ nhà sản xuất hiển thị trên trang chủ
+const FEATURED_PRODUCT_IDS: readonly string[] = [
+  'lenovo-thinkpad-t14s-g6-21qx00qsth',
+  'hp-omnibook-ultra-flip-14-fh0047nr',
+  'apple-macbook-air-13-m4-2025',
+  'apple-macbook-pro-14-m4-2024',
+  'asus-zenbook-s-14-ux5406aa',
+  'lenovo-yoga-slim-7-14ill10-83jx00exin',
+];
+
+// Danh mục khám phá sản phẩm theo đúng 4 nhóm phần cứng chính thức của Kolper Tech
 const DISCOVERY_CATEGORIES: {
   id: ReviewCategory;
   index: string;
@@ -41,21 +52,21 @@ const DISCOVERY_CATEGORIES: {
   alt: { en: string; vi: string };
 }[] = [
   {
-    id: 'keyboards',
+    id: 'laptops',
     index: '01',
-    image: '/src/assets/images/review_keyboard_detail_1798090870261.jpg',
+    image: '/src/assets/images/review_laptop_profile_1798090871032.jpg',
     alt: {
-      en: 'Close-up of mechanical keyboard keycaps and anodized aluminum chassis',
-      vi: 'Cận cảnh bộ phím và khung nhôm phay của bàn phím cơ',
+      en: 'Side profile of a machined aluminum ultrabook laptop chassis',
+      vi: 'Góc nghiêng khung nhôm nguyên khối của máy tính xách tay mỏng nhẹ',
     },
   },
   {
-    id: 'mice',
+    id: 'smartphones',
     index: '02',
-    image: '/src/assets/images/review_wireless_mouse_1798090870956.jpg',
+    image: '/src/assets/images/insight_smartphone_lens_1798090872093.jpg',
     alt: {
-      en: 'Minimalist matte charcoal wireless mouse on a pale stone surface',
-      vi: 'Chuột không dây màu đen mờ tối giản trên mặt đá sáng màu',
+      en: 'Macro studio photograph of smartphone camera optics in graphite metal',
+      vi: 'Ảnh macro cụm ống kính camera điện thoại với viền kim loại xám đậm',
     },
   },
   {
@@ -68,30 +79,12 @@ const DISCOVERY_CATEGORIES: {
     },
   },
   {
-    id: 'smartphones',
+    id: 'keyboards',
     index: '04',
-    image: '/src/assets/images/insight_smartphone_lens_1798090872093.jpg',
+    image: '/src/assets/images/review_keyboard_detail_1798090870261.jpg',
     alt: {
-      en: 'Macro studio photograph of smartphone camera optics in graphite metal',
-      vi: 'Ảnh macro cụm ống kính camera điện thoại với viền kim loại xám đậm',
-    },
-  },
-  {
-    id: 'laptops',
-    index: '05',
-    image: '/src/assets/images/review_laptop_profile_1798090871032.jpg',
-    alt: {
-      en: 'Side profile of a machined aluminum ultrabook laptop chassis',
-      vi: 'Góc nghiêng khung nhôm nguyên khối của máy tính xách tay mỏng nhẹ',
-    },
-  },
-  {
-    id: 'accessories',
-    index: '06',
-    diagramType: 'cable-spec',
-    alt: {
-      en: 'Technical diagram illustrating USB-C power, data, and display layers',
-      vi: 'Sơ đồ kỹ thuật minh họa các lớp truyền điện, dữ liệu và xuất hình USB-C',
+      en: 'Close-up of mechanical keyboard keycaps and anodized aluminum chassis',
+      vi: 'Cận cảnh bộ phím và khung nhôm phay của bàn phím cơ',
     },
   },
 ];
@@ -125,6 +118,7 @@ export function HomePage({
   language,
   onSelectArticle,
   onNavigate,
+  onCompareProduct,
 }: HomePageProps) {
   const featured = articles.find((a) => a.featured) ?? articles[0];
   const nonFeatured = articles.filter((a) => a.id !== featured.id);
@@ -132,6 +126,14 @@ export function HomePage({
   const latestInsights = nonFeatured
     .filter((a) => a.kind === 'insight' || a.kind === 'guide')
     .slice(0, 3);
+
+  // 6 mẫu laptop thật hiển thị trực quan ngay ở khu vực Product Discovery
+  const featuredProducts = useMemo(() => {
+    const byId = new Map(COMPARISON_PRODUCTS.map((item) => [item.id, item]));
+    return FEATURED_PRODUCT_IDS.map((id) => byId.get(id)).filter(
+      (item): item is ComparisonProduct => Boolean(item)
+    );
+  }, []);
 
   // Dữ liệu xem trước cho phần Product Comparison từ bộ DEFAULT_COMPARE_IDS hiện có
   const previewProducts = useMemo(() => {
@@ -189,9 +191,9 @@ export function HomePage({
           </div>
 
           <div className="mt-10 lg:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Cột trái: Logo chính thức, Wordmark KOLPER nổi bật, đường kẻ bạc Platinum, tagline & CTA */}
-            <div className="lg:col-span-6 space-y-7">
-              <div className="hero-reveal" style={{ animationDelay: '90ms' }}>
+            {/* Cột trái: Wordmark KOLPER làm điểm nhận diện chính, đường kẻ bạc Platinum, mô tả ngắn & CTA */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="hero-reveal py-1" style={{ animationDelay: '90ms' }}>
                 <h1 className="m-0">
                   <span className="sr-only">Kolper</span>
                   {/* Bảo toàn nguyên bản file logo chính thức dành cho nền tối */}
@@ -200,7 +202,7 @@ export function HomePage({
                     alt="Kolper"
                     width={1092}
                     height={287}
-                    className="h-[52px] sm:h-[68px] lg:h-[82px] w-auto max-w-full object-contain select-none"
+                    className="h-[58px] sm:h-[74px] lg:h-[88px] w-auto max-w-full object-contain select-none"
                   />
                 </h1>
               </div>
@@ -212,14 +214,12 @@ export function HomePage({
                 style={{ animationDelay: '220ms' }}
               />
 
-              <div className="hero-reveal space-y-4" style={{ animationDelay: '280ms' }}>
-                <p className="text-[clamp(1.25rem,2vw,1.65rem)] leading-[1.3] font-medium tracking-[-0.02em] text-[#F7F7F5] max-w-[30ch]">
-                  {UI_STRINGS.tagline[language]}
-                </p>
-                <p className="text-[15.5px] leading-[1.7] text-[#C6C9CE] max-w-[46ch]">
-                  {UI_STRINGS.home.heroDescription[language]}
-                </p>
-              </div>
+              <p
+                className="hero-reveal text-[16px] leading-[1.62] text-[#C6C9CE] max-w-[46ch]"
+                style={{ animationDelay: '280ms' }}
+              >
+                {UI_STRINGS.home.heroDescription[language]}
+              </p>
 
               <div
                 className="hero-reveal pt-2 flex flex-wrap items-center gap-4 sm:gap-5"
@@ -228,7 +228,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigate('reviews', 'all')}
-                  className="inline-flex items-center gap-2.5 bg-[#F7F7F5] text-[#17191D] px-6 py-3.5 text-[14px] font-medium transition-colors duration-200 hover:bg-[#E5E5E2] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F7F5]"
+                  className="inline-flex items-center gap-2.5 bg-[#F7F7F5] text-[#17191D] px-6 py-3.5 text-[14px] font-semibold transition-colors duration-200 hover:bg-[#E5E5E2] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F7F5]"
                 >
                   <span>{UI_STRINGS.home.heroPrimaryCta[language]}</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -236,7 +236,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigate('compare')}
-                  className="inline-flex items-center gap-2 border border-[#BFC3C8]/45 text-[#F7F7F5] px-6 py-3.5 text-[14px] font-medium transition-colors duration-200 hover:border-[#F7F7F5] hover:bg-[#2B2E34]/60 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F7F5]"
+                  className="inline-flex items-center gap-2 border border-[#BFC3C8]/45 text-[#F7F7F5] px-6 py-3.5 text-[14px] font-semibold transition-colors duration-200 hover:border-[#F7F7F5] hover:bg-[#2B2E34]/60 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F7F5]"
                 >
                   <span>{UI_STRINGS.home.heroSecondaryCta[language]}</span>
                 </button>
@@ -269,14 +269,153 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 2. FEATURED EDITORIAL – Chuyên đề biên tập nổi bật dạng tạp chí bất đối xứng */}
+      {/* 2. PRODUCT DISCOVERY – Trưng bày 6 mẫu laptop thực tế với ảnh chính thức và thông số đã xác minh */}
+      <RevealSection className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 lg:py-22 border-b border-[#E5E5E2]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E5E5E2] mb-10">
+          <div>
+            <div className="text-[11.5px] font-mono uppercase tracking-[0.1em] text-[#5C6066] mb-2">
+              {UI_STRINGS.home.featuredProductsEyebrow[language]}
+            </div>
+            <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-bold tracking-[-0.028em] text-[#17191D]">
+              {UI_STRINGS.home.featuredProductsTitle[language]}
+            </h2>
+            <p className="mt-2 text-[15px] leading-[1.58] text-[#5C6066] max-w-2xl">
+              {UI_STRINGS.home.featuredProductsSub[language]}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('compare', 'laptops')}
+            className="nav-editorial-link text-[14px] font-semibold text-[#17191D] whitespace-nowrap shrink-0 cursor-pointer py-1"
+          >
+            {UI_STRINGS.home.featuredProductsAllCta[language]} →
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          {featuredProducts.map((product) => {
+            const statusLabel =
+              product.dataStatus === 'verified'
+                ? UI_STRINGS.compare.verifiedBadge[language]
+                : UI_STRINGS.compare.partialBadge[language];
+            const cpu = product.specs.processor?.[language] ?? null;
+            const displaySize = product.specs.displaySize?.[language] ?? null;
+            const weight = product.specs.weight?.[language] ?? null;
+            const specHighlights = [
+              cpu ? { label: UI_STRINGS.home.specLabels.cpu[language], value: cpu } : null,
+              displaySize
+                ? { label: UI_STRINGS.home.specLabels.display[language], value: displaySize }
+                : null,
+              weight ? { label: UI_STRINGS.home.specLabels.weight[language], value: weight } : null,
+            ].filter((item): item is { label: string; value: string } => Boolean(item));
+
+            return (
+              <article
+                key={product.id}
+                className="group flex flex-col h-full border-b border-[#E5E5E2] pb-6 transition-colors duration-200 hover:border-[#17191D]"
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    onCompareProduct
+                      ? onCompareProduct(product.id, product.category)
+                      : onNavigate('compare', product.category)
+                  }
+                  aria-label={`${product.name[language]} — ${UI_STRINGS.home.compareAction[language]}`}
+                  className="text-left block w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
+                >
+                  <EditorialMedia
+                    image={product.image}
+                    diagramType={product.diagramType}
+                    alt={product.imageAlt[language]}
+                    aspectClass="aspect-[16/10]"
+                    fit="contain"
+                    surfaceClass="bg-white"
+                    paddingClass="p-4 sm:p-5"
+                    className="mb-5 border-[#E5E5E2] group-hover:border-[#BFC3C8] transition-colors duration-200"
+                    imgClassName="group-hover:scale-[1.035]"
+                  />
+                </button>
+
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#5C6066] mb-2">
+                  <span>{UI_STRINGS.categories[product.category][language]}</span>
+                  <span
+                    className={
+                      product.dataStatus === 'verified'
+                        ? 'font-medium text-[#17191D]'
+                        : 'text-[#6A4E23]'
+                    }
+                  >
+                    {statusLabel}
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-[11.5px] font-mono text-[#5C6066]">
+                    {product.brand[language]}
+                  </div>
+                  <h3 className="text-[17px] leading-[1.28] font-bold tracking-[-0.018em] text-[#17191D]">
+                    {product.name[language]}
+                  </h3>
+                  {product.modelCode && (
+                    <div className="text-[11px] font-mono text-[#777B80]">
+                      {product.modelCode}
+                    </div>
+                  )}
+                </div>
+
+                {specHighlights.length > 0 && (
+                  <dl className="mt-4 pt-3.5 border-t border-[#E5E5E2]/80 space-y-1.5 text-[13px] flex-1">
+                    {specHighlights.map((item) => (
+                      <div key={item.label} className="flex items-baseline justify-between gap-3">
+                        <dt className="font-mono text-[11px] text-[#5C6066] shrink-0">
+                          {item.label}
+                        </dt>
+                        <dd className="text-right text-[#2A2D33] truncate">{item.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                <div className="mt-5 pt-3 border-t border-[#E5E5E2] flex items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onCompareProduct
+                        ? onCompareProduct(product.id, product.category)
+                        : onNavigate('compare', product.category)
+                    }
+                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#17191D] nav-editorial-link py-0.5 cursor-pointer"
+                  >
+                    <span>{UI_STRINGS.home.compareAction[language]}</span>
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('compare', product.category)}
+                    className="text-[12px] font-mono text-[#5C6066] hover:text-[#17191D] transition-colors cursor-pointer"
+                  >
+                    {UI_STRINGS.home.openInCompare[language]}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </RevealSection>
+
+      {/* 3. FEATURED EDITORIAL – Chuyên đề biên tập nổi bật dạng tạp chí bất đối xứng */}
       <RevealSection className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-[#E5E5E2] mb-10">
           <div className="text-[11.5px] font-mono uppercase tracking-[0.1em] text-[#5C6066]">
             {UI_STRINGS.home.featuredEyebrow[language]}
           </div>
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] font-mono text-[#5C6066] tabular-nums">
-            <span>{UI_STRINGS.categories[featured.category][language]}</span>
+            <span>{UI_STRINGS.articleTopics[featured.category][language]}</span>
             <span aria-hidden="true">·</span>
             <span>{featured.publishedDate[language]}</span>
             <span aria-hidden="true">·</span>
@@ -310,10 +449,10 @@ export function HomePage({
                   <EvaluationBasisNote basis={featuredBasis} language={language} compact />
                 </div>
               )}
-              <h2 className="text-[clamp(1.75rem,2.9vw,2.45rem)] leading-[1.16] font-semibold tracking-[-0.025em] text-[#17191D]">
+              <h2 className="font-display text-[clamp(1.75rem,2.9vw,2.45rem)] leading-[1.15] font-bold tracking-[-0.028em] text-[#17191D]">
                 {featured.title[language]}
               </h2>
-              <p className="mt-5 text-[15.5px] leading-[1.72] text-[#5C6066] max-w-[44ch]">
+              <p className="mt-5 text-[15.5px] leading-[1.6] text-[#5C6066] max-w-[44ch]">
                 {featured.subtitle[language]}
               </p>
             </div>
@@ -322,7 +461,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onSelectArticle(featured)}
-                className="inline-flex items-center gap-2.5 bg-[#17191D] text-[#F7F7F5] px-6 py-3 text-[14px] font-medium transition-colors duration-200 hover:bg-[#2A2D33] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191D]"
+                className="inline-flex items-center gap-2.5 bg-[#17191D] text-[#F7F7F5] px-6 py-3 text-[14px] font-semibold transition-colors duration-200 hover:bg-[#2A2D33] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17191D]"
               >
                 <span>{UI_STRINGS.common.readGuide[language]}</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -330,7 +469,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate('reviews', 'all')}
-                className="nav-editorial-link text-[14px] font-medium text-[#17191D] py-1 cursor-pointer whitespace-nowrap shrink-0"
+                className="nav-editorial-link text-[14px] font-semibold text-[#17191D] py-1 cursor-pointer whitespace-nowrap shrink-0"
               >
                 {UI_STRINGS.common.viewAllReviews[language]}
               </button>
@@ -347,17 +486,17 @@ export function HomePage({
               <div className="text-[11.5px] font-mono uppercase tracking-[0.1em] text-[#5C6066] mb-2">
                 {UI_STRINGS.home.latestSectionEyebrow[language]}
               </div>
-              <h2 className="text-[clamp(1.75rem,2.6vw,2.15rem)] font-semibold tracking-[-0.025em] text-[#17191D]">
+              <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.15rem)] font-bold tracking-[-0.028em] text-[#17191D]">
                 {UI_STRINGS.home.latestSectionTitle[language]}
               </h2>
-              <p className="mt-2 text-[15px] leading-[1.6] text-[#5C6066] max-w-xl">
+              <p className="mt-2 text-[15px] leading-[1.58] text-[#5C6066] max-w-xl">
                 {UI_STRINGS.home.latestSectionSub[language]}
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('reviews', 'all')}
-              className="nav-editorial-link text-[14px] font-medium text-[#17191D] whitespace-nowrap shrink-0 cursor-pointer py-1"
+              className="nav-editorial-link text-[14px] font-semibold text-[#17191D] whitespace-nowrap shrink-0 cursor-pointer py-1"
             >
               {UI_STRINGS.common.viewAllReviews[language]} →
             </button>
@@ -378,17 +517,17 @@ export function HomePage({
           {/* Danh sách Kiến thức & Hướng dẫn chọn mua dạng dòng kẻ biên tập */}
           <div className="mt-16 pt-12 border-t border-[#D8D8D3] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <div className="lg:col-span-4 space-y-3">
-              <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-[#17191D]">
+              <h3 className="font-display text-[22px] font-bold tracking-[-0.024em] text-[#17191D]">
                 {UI_STRINGS.home.insightsTitle[language]}
               </h3>
-              <p className="text-[14.5px] leading-[1.68] text-[#5C6066]">
+              <p className="text-[14.5px] leading-[1.58] text-[#5C6066]">
                 {UI_STRINGS.home.insightsSub[language]}
               </p>
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => onNavigate('insights')}
-                  className="nav-editorial-link text-[14px] font-medium text-[#17191D] cursor-pointer py-1"
+                  className="nav-editorial-link text-[14px] font-semibold text-[#17191D] cursor-pointer py-1"
                 >
                   {UI_STRINGS.common.viewAllInsights[language]} →
                 </button>
@@ -417,10 +556,10 @@ export function HomePage({
             <div className="text-[11.5px] font-mono uppercase tracking-[0.1em] text-[#5C6066] mb-2">
               {UI_STRINGS.home.discoveryEyebrow[language]}
             </div>
-            <h2 className="text-[clamp(1.75rem,2.6vw,2.15rem)] font-semibold tracking-[-0.025em] text-[#17191D]">
+            <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.15rem)] font-bold tracking-[-0.028em] text-[#17191D]">
               {UI_STRINGS.home.discoveryTitle[language]}
             </h2>
-            <p className="mt-2 text-[15px] leading-[1.6] text-[#5C6066] max-w-xl">
+            <p className="mt-2 text-[15px] leading-[1.58] text-[#5C6066] max-w-xl">
               {UI_STRINGS.home.discoverySub[language]}
             </p>
           </div>
@@ -455,10 +594,10 @@ export function HomePage({
                       aria-hidden="true"
                     />
                   </div>
-                  <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-[#17191D]">
+                  <h3 className="text-[16.5px] font-bold tracking-[-0.015em] text-[#17191D]">
                     {UI_STRINGS.categories[category.id][language]}
                   </h3>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#5C6066]">
+                  <p className="mt-1.5 text-[13.5px] leading-[1.52] text-[#5C6066]">
                     {UI_STRINGS.home.discoveryHints[category.id][language]}
                   </p>
                 </div>
@@ -476,17 +615,17 @@ export function HomePage({
               <div className="text-[11.5px] font-mono uppercase tracking-[0.1em] text-[#BFC3C8]">
                 {UI_STRINGS.home.comparisonEyebrow[language]}
               </div>
-              <h2 className="text-[clamp(1.75rem,2.7vw,2.35rem)] leading-[1.18] font-semibold tracking-[-0.025em] text-[#F7F7F5]">
+              <h2 className="font-display text-[clamp(1.75rem,2.7vw,2.35rem)] leading-[1.16] font-extrabold tracking-[-0.028em] text-[#F7F7F5]">
                 {UI_STRINGS.home.comparisonTitle[language]}
               </h2>
-              <p className="text-[15.5px] leading-[1.72] text-[#C6C9CE] max-w-[44ch]">
+              <p className="text-[15.5px] leading-[1.6] text-[#C6C9CE] max-w-[44ch]">
                 {UI_STRINGS.home.comparisonBody[language]}
               </p>
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => onNavigate('compare')}
-                  className="inline-flex items-center gap-2.5 bg-[#F7F7F5] text-[#17191D] px-6 py-3.5 text-[14px] font-medium transition-colors duration-200 hover:bg-[#E5E5E2] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F7F5]"
+                  className="inline-flex items-center gap-2.5 bg-[#F7F7F5] text-[#17191D] px-6 py-3.5 text-[14px] font-semibold transition-colors duration-200 hover:bg-[#E5E5E2] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F7F5]"
                 >
                   <span>{UI_STRINGS.home.comparisonCta[language]}</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -522,14 +661,26 @@ export function HomePage({
                           <th
                             key={product.id}
                             scope="col"
-                            className="py-3.5 px-4 text-[13.5px] font-semibold font-compare text-[#F7F7F5] border-l border-[#2B2E34]"
+                            className="py-4 px-4 text-[13.5px] font-bold text-[#F7F7F5] border-l border-[#2B2E34] align-top"
                           >
-                            {product.name[language]}
+                            <div className="space-y-2.5">
+                              <EditorialMedia
+                                image={product.image}
+                                diagramType={product.diagramType}
+                                alt={product.imageAlt[language]}
+                                aspectClass="aspect-[16/10]"
+                                fit="contain"
+                                surfaceClass="bg-white"
+                                paddingClass="p-1.5"
+                                className="w-28 border-[#2B2E34]"
+                              />
+                              <div>{product.name[language]}</div>
+                            </div>
                           </th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="font-compare">
+                    <tbody>
                       {previewRows.map((row) => (
                         <tr key={row.key} className="border-b border-[#2B2E34] last:border-b-0">
                           <th
@@ -568,17 +719,17 @@ export function HomePage({
             <div className="text-[11.5px] font-mono uppercase tracking-[0.1em] text-[#5C6066]">
               {UI_STRINGS.home.aboutEyebrow[language]}
             </div>
-            <h2 className="text-[clamp(1.65rem,2.5vw,2.15rem)] leading-[1.2] font-semibold tracking-[-0.025em] text-[#17191D]">
+            <h2 className="font-display text-[clamp(1.65rem,2.5vw,2.15rem)] leading-[1.18] font-bold tracking-[-0.028em] text-[#17191D]">
               {UI_STRINGS.home.manifestoTitle[language]}
             </h2>
-            <p className="text-[15.5px] leading-[1.72] text-[#5C6066] max-w-[54ch]">
+            <p className="text-[15.5px] leading-[1.6] text-[#5C6066] max-w-[54ch]">
               {UI_STRINGS.home.manifestoBody[language]}
             </p>
             <div className="pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('about')}
-                className="nav-editorial-link text-[14px] font-medium text-[#17191D] cursor-pointer py-1"
+                className="nav-editorial-link text-[14px] font-semibold text-[#17191D] cursor-pointer py-1"
               >
                 {UI_STRINGS.home.guidesCta[language]} →
               </button>

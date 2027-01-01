@@ -87,10 +87,10 @@ export function ContactPage({ language }: ContactPageProps) {
         <div className="text-[12px] font-mono text-[#5C6066] mb-3">
           {UI_STRINGS.contact.eyebrow[language]}
         </div>
-        <h1 className="text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-[#17191D]">
+        <h1 className="font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-[#17191D]">
           {UI_STRINGS.contact.title[language]}
         </h1>
-        <p className="mt-4 text-[16px] leading-[1.68] text-[#5C6066] max-w-[60ch]">
+        <p className="mt-4 text-[16px] leading-[1.6] text-[#5C6066] max-w-[60ch]">
           {UI_STRINGS.contact.description[language]}
         </p>
       </header>
@@ -171,7 +171,7 @@ export function ContactPage({ language }: ContactPageProps) {
               <button
                 type="button"
                 onClick={handleReset}
-                className="bg-[#17191D] text-[#F7F7F5] px-5 py-2.5 text-[14px] font-medium hover:bg-[#2A2D33] transition-colors cursor-pointer"
+                className="bg-[#17191D] text-[#F7F7F5] px-5 py-2.5 text-[14px] font-semibold hover:bg-[#2A2D33] transition-colors cursor-pointer"
               >
                 {UI_STRINGS.contact.form.sendAnother[language]}
               </button>
@@ -182,7 +182,7 @@ export function ContactPage({ language }: ContactPageProps) {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[13px] font-medium text-[#17191D] mb-2"
+                    className="block text-[13px] font-semibold text-[#17191D] mb-2"
                   >
                     {UI_STRINGS.contact.form.name[language]}
                   </label>
@@ -209,7 +209,7 @@ export function ContactPage({ language }: ContactPageProps) {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-[13px] font-medium text-[#17191D] mb-2"
+                    className="block text-[13px] font-semibold text-[#17191D] mb-2"
                   >
                     {UI_STRINGS.contact.form.email[language]}
                   </label>
@@ -237,7 +237,7 @@ export function ContactPage({ language }: ContactPageProps) {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-[13px] font-medium text-[#17191D] mb-2"
+                  className="block text-[13px] font-semibold text-[#17191D] mb-2"
                 >
                   {UI_STRINGS.contact.form.subject[language]}
                 </label>
@@ -264,7 +264,7 @@ export function ContactPage({ language }: ContactPageProps) {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-[13px] font-medium text-[#17191D] mb-2"
+                  className="block text-[13px] font-semibold text-[#17191D] mb-2"
                 >
                   {UI_STRINGS.contact.form.message[language]}
                 </label>
@@ -291,7 +291,7 @@ export function ContactPage({ language }: ContactPageProps) {
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <button
                   type="submit"
-                  className="bg-[#17191D] text-[#F7F7F5] px-7 py-3 text-[14px] font-medium hover:bg-[#2A2D33] transition-colors cursor-pointer whitespace-nowrap self-start"
+                  className="bg-[#17191D] text-[#F7F7F5] px-7 py-3 text-[14px] font-semibold hover:bg-[#2A2D33] transition-colors cursor-pointer whitespace-nowrap self-start"
                 >
                   {UI_STRINGS.contact.form.submit[language]}
                 </button>

@@ -1,4 +1,5 @@
 import type {
+  ArticleCategory,
   EvaluationBasis,
   EvaluationCriterion,
   EvidenceType,
@@ -12,9 +13,9 @@ export const BRAND_NAME = 'Kolper';
 export const PUBLICATION_EMAIL = '[contact-email-placeholder]';
 
 export const UI_STRINGS = {
-  tagline: {
-    en: 'Technology, examined. Choices, understood.',
-    vi: 'Công nghệ được phân tích. Lựa chọn được thấu hiểu.',
+  siteTitleSuffix: {
+    en: 'Independent Technology Editorial & Product Comparison',
+    vi: 'Nền tảng Biên tập & So sánh Công nghệ Độc lập',
   },
   nav: {
     home: { en: 'Home', vi: 'Trang chủ' },
@@ -29,13 +30,18 @@ export const UI_STRINGS = {
   },
   categories: {
     all: { en: 'All', vi: 'Tất cả' },
-    keyboards: { en: 'Keyboards', vi: 'Bàn phím' },
-    mice: { en: 'Mice', vi: 'Chuột' },
-    headphones: { en: 'Headphones', vi: 'Tai nghe' },
+    laptops: { en: 'Laptops', vi: 'Laptop' },
     smartphones: { en: 'Smartphones', vi: 'Điện thoại' },
-    laptops: { en: 'Laptops', vi: 'Máy tính xách tay' },
-    accessories: { en: 'Accessories', vi: 'Phụ kiện' },
+    headphones: { en: 'Headphones & Earbuds', vi: 'Tai nghe & Earbuds' },
+    keyboards: { en: 'Keyboards', vi: 'Bàn phím' },
   } as Record<'all' | ReviewCategory, { en: string; vi: string }>,
+  articleTopics: {
+    laptops: { en: 'Laptops', vi: 'Laptop' },
+    smartphones: { en: 'Smartphones', vi: 'Điện thoại' },
+    headphones: { en: 'Headphones & Earbuds', vi: 'Tai nghe & Earbuds' },
+    keyboards: { en: 'Keyboards', vi: 'Bàn phím' },
+    general: { en: 'General Tech', vi: 'Công nghệ chung' },
+  } as Record<ArticleCategory, { en: string; vi: string }>,
   kinds: {
     review: { en: 'Review', vi: 'Đánh giá' },
     insight: { en: 'Tech Insight', vi: 'Kiến thức công nghệ' },
@@ -162,37 +168,58 @@ export const UI_STRINGS = {
       en: 'A calm mix of product examinations, hardware primers, and structured buying frameworks.',
       vi: 'Sự kết hợp giữa bài đánh giá sản phẩm, kiến thức phần cứng nền tảng và khung chọn mua thực tế.',
     },
-    discoveryEyebrow: { en: 'Coverage Index', vi: 'Danh mục chuyên môn' },
-    discoveryTitle: { en: 'Product discovery', vi: 'Khám phá danh mục' },
+    featuredProductsEyebrow: {
+      en: 'Verified Hardware Profiles',
+      vi: 'Hồ sơ sản phẩm xác minh',
+    },
+    featuredProductsTitle: {
+      en: 'Product discovery',
+      vi: 'Khám phá sản phẩm',
+    },
+    featuredProductsSub: {
+      en: 'Real laptop models with official manufacturer imagery and verified specifications—ready to compare side by side.',
+      vi: 'Các mẫu laptop thực tế với hình ảnh và thông số chính thức từ hãng—sẵn sàng đối chiếu trực tiếp.',
+    },
+    featuredProductsAllCta: {
+      en: 'View all 10 laptops',
+      vi: 'Xem tất cả 10 laptop',
+    },
+    compareAction: {
+      en: 'Compare',
+      vi: 'So sánh',
+    },
+    openInCompare: {
+      en: 'View specs',
+      vi: 'Xem thông số',
+    },
+    specLabels: {
+      cpu: { en: 'CPU', vi: 'CPU' },
+      display: { en: 'Display', vi: 'Màn hình' },
+      weight: { en: 'Weight', vi: 'Trọng lượng' },
+    },
+    discoveryEyebrow: { en: 'Coverage Index', vi: 'Danh mục thiết bị' },
+    discoveryTitle: { en: 'Explore categories', vi: 'Khám phá danh mục' },
     discoverySub: {
-      en: 'Six everyday hardware categories examined with tailored evaluation criteria.',
-      vi: 'Sáu nhóm thiết bị thường nhật được phân tích theo hệ tiêu chí riêng biệt.',
+      en: 'Four core hardware categories examined with tailored evaluation criteria.',
+      vi: 'Bốn nhóm thiết bị cốt lõi được phân tích theo hệ tiêu chí riêng biệt.',
     },
     discoveryBrowseAction: { en: 'Browse category', vi: 'Xem danh mục' },
     discoveryHints: {
-      keyboards: {
-        en: 'Layouts, mounting architecture, switches & acoustics.',
-        vi: 'Bố cục, ngàm gắn, switch & âm học.',
-      },
-      mice: {
-        en: 'Shell geometry, sensor specs & wireless consistency.',
-        vi: 'Dáng cầm, thông số cảm biến & kết nối không dây.',
-      },
-      headphones: {
-        en: 'Acoustic isolation, comfort & long-term serviceability.',
-        vi: 'Thiết kế âm học, độ êm đeo & khả năng bảo trì.',
+      laptops: {
+        en: 'Thermals, portability, ports & upgrade paths.',
+        vi: 'Tản nhiệt, di động, cổng kết nối & nâng cấp.',
       },
       smartphones: {
         en: 'Optics, display restraint, software lifespan & repair.',
         vi: 'Quang học, hiển thị, vòng đời phần mềm & sửa chữa.',
       },
-      laptops: {
-        en: 'Thermals, portability, ports & upgrade paths.',
-        vi: 'Tản nhiệt, di động, cổng kết nối & nâng cấp.',
+      headphones: {
+        en: 'Over-ear, on-ear, in-ear, TWS & wired acoustics.',
+        vi: 'Thiết kế chụp tai, nhét tai, TWS, độ êm & bảo trì.',
       },
-      accessories: {
-        en: 'Standards compliance, USB PD wattage & durability.',
-        vi: 'Tuân thủ chuẩn kỹ thuật, công suất sạc & độ bền.',
+      keyboards: {
+        en: 'Mechanical, low-profile, wireless & wired typing.',
+        vi: 'Cơ, low-profile, không dây, layout, switch & âm học.',
       },
     } as Record<ReviewCategory, { en: string; vi: string }>,
     comparisonEyebrow: { en: 'Product Intelligence', vi: 'Công cụ đối chiếu' },
@@ -209,8 +236,8 @@ export const UI_STRINGS = {
       vi: 'Mở trang So sánh',
     },
     comparisonPreviewNote: {
-      en: 'Preview · Demonstration archetypes only',
-      vi: 'Xem trước · Chỉ gồm mẫu cấu hình minh họa',
+      en: 'Preview · Official manufacturer specs (verified)',
+      vi: 'Xem trước · Thông số chính thức từ hãng (đã xác minh)',
     },
     comparisonOpenPair: {
       en: 'View full matrix',
@@ -569,30 +596,6 @@ export const UI_STRINGS = {
           },
         },
       ],
-      mice: [
-        {
-          label: { en: 'Shape & weight balance', vi: 'Dáng cầm & cân bằng trọng lượng' },
-          focus: {
-            en: 'Shell dimensions, hump placement, grip compatibility, and measured weight distribution.',
-            vi: 'Kích thước vỏ, vị trí gù lưng, độ phù hợp kiểu cầm và phân bổ trọng lượng thực tế.',
-          },
-          basisNote: {
-            en: 'Exact dimensions verified; grip comfort explicitly labeled as user-dependent opinion.',
-            vi: 'Kích thước được xác minh; độ vừa tay luôn gắn nhãn nhận định phụ thuộc cỡ tay người dùng.',
-          },
-        },
-        {
-          label: { en: 'Tracking, switches & wireless stability', vi: 'Cảm biến, nút bấm & độ ổn định không dây' },
-          focus: {
-            en: 'Polling modes, wake-from-sleep reliability, primary switch feel, and scroll wheel encoding.',
-            vi: 'Tần số quét, độ nhạy tỉnh từ chế độ ngủ, cảm giác nhấn nút chính và cơ chế con lăn.',
-          },
-          basisNote: {
-            en: 'Sensor specs cited from manufacturer; consistency notes require direct multi-surface use.',
-            vi: 'Thông số cảm biến theo NSX; nhận xét độ ổn định cần thử thực tế nhiều bề mặt.',
-          },
-        },
-      ],
       headphones: [
         {
           label: { en: 'Acoustic design & isolation', vi: 'Thiết kế âm học & cách âm' },
@@ -665,30 +668,6 @@ export const UI_STRINGS = {
           },
         },
       ],
-      accessories: [
-        {
-          label: { en: 'Standards compliance & labeling', vi: 'Tuân thủ chuẩn kỹ thuật & nhãn mác' },
-          focus: {
-            en: 'Explicit USB Power Delivery wattage, data throughput, and DisplayPort Alt Mode clarity.',
-            vi: 'Công suất sạc USB PD, tốc độ dữ liệu và khả năng xuất hình DisplayPort Alt Mode.',
-          },
-          basisNote: {
-            en: 'Rated capability cited from documentation; electrical load checks require certified meters.',
-            vi: 'Công suất định mức lấy từ tài liệu; kiểm tra tải điện thực cần thiết bị đo chuẩn.',
-          },
-        },
-        {
-          label: { en: 'Build durability & safety markings', vi: 'Độ bền vật lý & chứng nhận an toàn' },
-          focus: {
-            en: 'Strain relief, connector fit, cable stiffness, and verifiable certification listings.',
-            vi: 'Khớp giảm gập đầu cáp, độ khít cổng cắm, độ mềm dây và chứng nhận kiểm định rõ ràng.',
-          },
-          basisNote: {
-            en: 'Certification claims are accepted only when traceable to official registries.',
-            vi: 'Các tuyên bố chứng nhận chỉ được ghi nhận khi có thể đối chiếu nguồn chính thức.',
-          },
-        },
-      ],
     } as Record<ReviewCategory, EvaluationCriterion[]>,
   },
   compare: {
@@ -698,34 +677,61 @@ export const UI_STRINGS = {
       vi: 'Đối chiếu thông số trực diện, không lời lẽ quảng cáo.',
     },
     description: {
-      en: 'Compare up to 3 profiles within the same category. Differences are highlighted quietly, identical fields step back, and missing specifications remain clearly marked.',
-      vi: 'So sánh tối đa 3 mẫu trong cùng chuyên mục. Điểm khác biệt được nhấn nhẹ, thông số giống nhau lùi lại và dữ liệu chưa có luôn được đánh dấu rõ ràng.',
+      en: 'Compare up to 4 profiles within the same category. Differences are highlighted quietly, identical fields step back, and missing specifications remain clearly marked.',
+      vi: 'So sánh tối đa 4 mẫu trong cùng chuyên mục. Điểm khác biệt được nhấn nhẹ, thông số giống nhau lùi lại và dữ liệu chưa có luôn được đánh dấu rõ ràng.',
     },
     demoBannerTitle: {
-      en: 'Demonstration Dataset (Archetypes Only)',
-      vi: 'Bộ dữ liệu minh họa (Chỉ gồm mẫu cấu hình tham chiếu)',
+      en: 'Data Status & Source Transparency',
+      vi: 'Minh bạch trạng thái dữ liệu & nguồn tham khảo',
     },
     demoBannerBody: {
-      en: 'This initial MVP uses clearly labeled fictional archetype profiles rather than retail SKUs. No prices, ratings, benchmark scores, citations, or hands-on test results are claimed or invented.',
-      vi: 'Phiên bản MVP đầu tiên sử dụng các mẫu cấu hình minh họa thay vì sản phẩm thương mại cụ thể. Tuyệt đối không tự tạo giá bán, điểm đánh giá, benchmark, nguồn trích dẫn hay kết quả thử nghiệm thực tế.',
+      en: 'The Laptops category now uses 10 real manufacturer-referenced models labeled verified or partial (missing fields remain Not specified). Other categories still contain clearly labeled demo profiles. Kolper does not fabricate prices, ratings, benchmarks, or hands-on test claims.',
+      vi: 'Danh mục Máy tính xách tay hiện sử dụng 10 mẫu laptop thật có mã model và nguồn chính thức, gắn nhãn Đã xác minh hoặc Một phần (trường thiếu luôn ghi Chưa ghi rõ). Các danh mục khác vẫn dùng mẫu minh họa có nhãn Demo rõ ràng. Kolper không tự tạo giá bán, điểm số, benchmark hay kết quả thử nghiệm thực tế.',
     },
-    demoBadge: { en: 'Demo profile', vi: 'Mẫu minh họa' },
-    verifiedBadge: { en: 'Verified spec', vi: 'Thông số xác minh' },
+    laptopsNoticeTitle: {
+      en: 'Official Manufacturer Specs (Laptops)',
+      vi: 'Thông số chính thức từ hãng (Laptop)',
+    },
+    laptopsNoticeBody: {
+      en: 'Laptops reflect published manufacturer documentation only—not independent lab tests. Fields that vary by sub-SKU or could not be confirmed for the exact model code stay explicitly marked as Not specified.',
+      vi: 'Dữ liệu laptop chỉ phản ánh tài liệu chính thức từ nhà sản xuất—chưa phải kết quả đo kiểm độc lập. Các thông số thay đổi theo cấu hình con hoặc chưa xác nhận được cho đúng mã model sẽ được giữ ở trạng thái Chưa ghi rõ.',
+    },
+    verifiedBadge: { en: 'Verified', vi: 'Đã xác minh' },
+    partialBadge: { en: 'Partial', vi: 'Một phần' },
+    demoBadge: { en: 'Demo', vi: 'Minh họa' },
+    modelCodeLabel: { en: 'Model', vi: 'Mã model' },
+    modelRow: { en: 'Model code', vi: 'Mã model' },
+    sourcesHeading: { en: 'Sources & Verification', vi: 'Nguồn tham khảo & xác minh' },
+    sourcesSub: {
+      en: 'Official manufacturer documentation checked for each selected product. Dates indicate verification check date, not product launch date.',
+      vi: 'Tài liệu chính thức từ nhà sản xuất được đối chiếu cho từng sản phẩm đang chọn. Ngày ghi nhận là ngày kiểm tra nguồn, không phải ngày ra mắt sản phẩm.',
+    },
+    sourcesFieldLabel: { en: 'Fields', vi: 'Thông số' },
+    sourcesCheckedLabel: { en: 'Checked', vi: 'Kiểm tra' },
+    sourcesEmpty: {
+      en: 'Demonstration profile — no external manufacturer source attached.',
+      vi: 'Mẫu minh họa — không gắn nguồn tài liệu hãng bên ngoài.',
+    },
+    openSource: { en: 'Open source', vi: 'Mở nguồn' },
+    imagePlaceholderNote: {
+      en: 'Technical placeholder (no verified official photo bundled)',
+      vi: 'Hình sơ đồ giữ chỗ (chưa đính kèm ảnh chính thức)',
+    },
     browseTitle: { en: 'Select products to compare', vi: 'Chọn sản phẩm để so sánh' },
     browseHint: {
-      en: 'Choose up to 3 profiles from the same category.',
-      vi: 'Chọn tối đa 3 mẫu trong cùng một danh mục.',
+      en: 'Choose up to 4 profiles from the same category.',
+      vi: 'Chọn tối đa 4 mẫu trong cùng một danh mục.',
     },
     searchPlaceholder: {
-      en: 'Search products by name, brand, or trait…',
-      vi: 'Tìm sản phẩm theo tên, thương hiệu hoặc đặc điểm…',
+      en: 'Search by name, brand, model code, or trait…',
+      vi: 'Tìm theo tên, hãng, mã model hoặc đặc điểm…',
     },
     clearSearch: { en: 'Clear search', vi: 'Xóa tìm kiếm' },
     allCategories: { en: 'All categories', vi: 'Mọi danh mục' },
     addToCompare: { en: 'Add to compare', vi: 'Thêm so sánh' },
     selectedLabel: { en: 'Selected', vi: 'Đã chọn' },
     removeLabel: { en: 'Remove', vi: 'Bỏ chọn' },
-    limitReached: { en: 'Limit reached (3/3)', vi: 'Đã đủ tối đa (3/3)' },
+    limitReached: { en: 'Limit reached (4/4)', vi: 'Đã đủ tối đa (4/4)' },
     differentCategoryHint: {
       en: 'Different category',
       vi: 'Khác danh mục',
@@ -763,8 +769,8 @@ export const UI_STRINGS = {
       vi: 'Chưa có sản phẩm nào trong bảng so sánh',
     },
     emptyBody: {
-      en: 'Select 1 to 3 profiles from the catalog above to inspect structured specifications, differences, and editorial trade-offs.',
-      vi: 'Chọn từ 1 đến 3 mẫu ở danh sách phía trên để đối chiếu thông số, điểm khác biệt và phân tích biên tập.',
+      en: 'Select 1 to 4 profiles from the catalog above to inspect structured specifications, differences, and editorial trade-offs.',
+      vi: 'Chọn từ 1 đến 4 mẫu ở danh sách phía trên để đối chiếu thông số, điểm khác biệt và phân tích biên tập.',
     },
     loadExample: {
       en: 'Load example laptop comparison',
@@ -827,6 +833,14 @@ export const UI_STRINGS = {
     scrollCue: {
       en: 'Scroll horizontally to compare all columns',
       vi: 'Vuốt ngang để xem đầy đủ các cột',
+    },
+    imageSourceLabel: {
+      en: 'Image source',
+      vi: 'Nguồn hình ảnh',
+    },
+    imageSourcePending: {
+      en: 'Official product image unavailable — using technical placeholder diagram.',
+      vi: 'Chưa trích xuất được ảnh chính thức — đang dùng sơ đồ kỹ thuật giữ chỗ.',
     },
   },
 };

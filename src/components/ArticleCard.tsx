@@ -17,7 +17,7 @@ export function ArticleCard({
   onSelect,
   variant = 'default',
 }: ArticleCardProps) {
-  const categoryLabel = UI_STRINGS.categories[article.category][language];
+  const categoryLabel = UI_STRINGS.articleTopics[article.category][language];
   const resolvedBasis = article.evaluationBasis ?? (article.isTemplate ? 'template' : undefined);
   const readingMinutes = estimateReadingTime(article, language);
 
@@ -45,14 +45,14 @@ export function ArticleCard({
                 </>
               )}
             </div>
-            <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#17191D] group-hover:underline underline-offset-4 decoration-[#A6A6A0] transition-colors">
+            <h3 className="text-[18.5px] font-bold tracking-[-0.018em] text-[#17191D] group-hover:underline underline-offset-4 decoration-[#A6A6A0] transition-colors">
               {article.title[language]}
             </h3>
-            <p className="text-[14px] leading-[1.65] text-[#5C6066]">
+            <p className="text-[14px] leading-[1.58] text-[#5C6066]">
               {article.summary[language]}
             </p>
           </div>
-          <span className="text-[13px] font-medium text-[#17191D] whitespace-nowrap shrink-0 sm:pt-6 group-hover:translate-x-0.5 transition-transform duration-150">
+          <span className="text-[13px] font-semibold text-[#17191D] whitespace-nowrap shrink-0 sm:pt-6 group-hover:translate-x-0.5 transition-transform duration-150">
             {UI_STRINGS.common.readArticle[language]} →
           </span>
         </button>
@@ -87,16 +87,16 @@ export function ArticleCard({
           </span>
         </div>
 
-        <h3 className="text-[20px] leading-[1.3] font-semibold tracking-[-0.015em] text-[#17191D] group-hover:underline underline-offset-4 decoration-[#A6A6A0] mb-2.5">
+        <h3 className="text-[19.5px] leading-[1.28] font-bold tracking-[-0.018em] text-[#17191D] group-hover:underline underline-offset-4 decoration-[#A6A6A0] mb-2.5">
           {article.title[language]}
         </h3>
 
-        <p className="text-[14.5px] leading-[1.65] text-[#5C6066] mb-4 flex-1">
+        <p className="text-[14.5px] leading-[1.58] text-[#5C6066] mb-4 flex-1">
           {article.summary[language]}
         </p>
 
         <div className="pt-3 border-t border-[#E5E5E2] flex items-center justify-between gap-4 text-[13px]">
-          <span className="font-medium text-[#17191D]">
+          <span className="font-semibold text-[#17191D]">
             {UI_STRINGS.common.readArticle[language]} →
           </span>
           {resolvedBasis && (

@@ -255,7 +255,7 @@ export function ArticleDetailPage({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#5C6066] hover:text-[#17191D] transition-colors cursor-pointer mb-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
+            className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#5C6066] hover:text-[#17191D] transition-colors cursor-pointer mb-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
           >
             <ArrowLeft className="w-4 h-4" strokeWidth={1.6} />
             <span>{backLabel}</span>
@@ -265,14 +265,14 @@ export function ArticleDetailPage({
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] font-mono text-[#5C6066] tabular-nums mb-4">
               <span>{UI_STRINGS.kinds[article.kind][language]}</span>
               <span aria-hidden="true">·</span>
-              <span>{UI_STRINGS.categories[article.category][language]}</span>
+              <span>{UI_STRINGS.articleTopics[article.category][language]}</span>
               <span aria-hidden="true">·</span>
               <span>
                 ~{readingMinutes} {UI_STRINGS.common.minRead[language]}
               </span>
             </div>
 
-            <h1 className="text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-[#17191D]">
+            <h1 className="font-display text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.12] font-bold tracking-[-0.03em] text-[#17191D]">
               {article.title[language]}
             </h1>
 
@@ -443,7 +443,7 @@ export function ArticleDetailPage({
                       <span className="font-mono text-[12px] text-[#777B80] tabular-nums shrink-0">
                         {section.index}
                       </span>
-                      <h2 className="text-[24px] leading-[1.25] font-semibold tracking-[-0.02em] text-[#17191D]">
+                      <h2 className="font-display text-[24px] leading-[1.24] font-bold tracking-[-0.025em] text-[#17191D]">
                         {section.title[language]}
                       </h2>
                     </div>
@@ -463,7 +463,7 @@ export function ArticleDetailPage({
 
                     {section.subheadings?.map((sub, subIdx) => (
                       <div key={subIdx} className="pt-3 space-y-3 max-w-[66ch]">
-                        <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[#17191D]">
+                        <h3 className="text-[18px] font-bold tracking-[-0.015em] text-[#17191D]">
                           {sub.title[language]}
                         </h3>
                         <div className="editorial-prose text-[15.5px] space-y-3">
@@ -595,7 +595,7 @@ export function ArticleDetailPage({
                       <span className="font-mono text-[12px] text-[#777B80] tabular-nums shrink-0">
                         {String(article.sections.length + 1).padStart(2, '0')}
                       </span>
-                      <h2 className="text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] text-[#17191D]">
+                      <h2 className="font-display text-[22px] leading-[1.24] font-bold tracking-[-0.022em] text-[#17191D]">
                         {UI_STRINGS.credibility.sourcesHeading[language]}
                       </h2>
                     </div>
@@ -650,7 +650,7 @@ export function ArticleDetailPage({
                       <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-150 group-hover:-translate-x-0.5" strokeWidth={1.6} aria-hidden="true" />
                       <span>{UI_STRINGS.common.previousArticle[language]}</span>
                     </div>
-                    <div className="text-[15px] leading-[1.4] font-medium text-[#17191D] group-hover:underline underline-offset-4 decoration-[#A6A6A0]">
+                    <div className="text-[15px] leading-[1.4] font-semibold text-[#17191D] group-hover:underline underline-offset-4 decoration-[#A6A6A0]">
                       {prevArticle.title[language]}
                     </div>
                   </button>
@@ -668,7 +668,7 @@ export function ArticleDetailPage({
                       <span>{UI_STRINGS.common.nextArticle[language]}</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" strokeWidth={1.6} aria-hidden="true" />
                     </div>
-                    <div className="text-[15px] leading-[1.4] font-medium text-[#17191D] group-hover:underline underline-offset-4 decoration-[#A6A6A0]">
+                    <div className="text-[15px] leading-[1.4] font-semibold text-[#17191D] group-hover:underline underline-offset-4 decoration-[#A6A6A0]">
                       {nextArticle.title[language]}
                     </div>
                   </button>
@@ -683,7 +683,7 @@ export function ArticleDetailPage({
       {relatedArticles.length > 0 && (
         <section className="border-t border-[#E5E5E2] bg-[#EFEFEC]/40">
           <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16">
-            <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-[#17191D] mb-8">
+            <h2 className="font-display text-[22px] font-bold tracking-[-0.024em] text-[#17191D] mb-8">
               {UI_STRINGS.common.relatedTitle[language]}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10">

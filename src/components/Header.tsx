@@ -65,11 +65,11 @@ export function Header({
       }`}
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Khu vực 1: Biểu tượng chữ K chính thức + tên thương hiệu Kolper (Manrope) */}
+        {/* Khu vực 1: Biểu tượng chữ K chính thức + tên thương hiệu Kolper (Manrope 700) */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="inline-flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.025em] text-[#17191D] whitespace-nowrap shrink-0 cursor-pointer transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
+          className="inline-flex items-center gap-2.5 font-display text-[19px] font-bold tracking-[-0.028em] text-[#17191D] whitespace-nowrap shrink-0 cursor-pointer transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D]"
         >
           <img
             src="/assets/kolper-k.png"
@@ -82,10 +82,10 @@ export function Header({
           <span>{BRAND_NAME}</span>
         </button>
 
-        {/* Khu vực 2: Điều hướng chính một dòng với khoảng thở cân bằng */}
+        {/* Khu vực 2: Điều hướng chính một dòng với Inter 600 gọn gàng */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-7 lg:gap-8 text-[13.5px] font-medium"
+          className="hidden md:flex items-center gap-7 lg:gap-8 text-[13px] font-semibold tracking-[-0.005em]"
         >
           {NAV_ITEMS.map(({ route, key }) => {
             const isActive = isRouteActive(route);
@@ -159,7 +159,7 @@ export function Header({
                   key={route}
                   type="button"
                   onClick={() => handleNav(route)}
-                  className={`text-left py-3 border-b border-[#E5E5E2]/80 text-[15px] font-medium transition-colors duration-150 cursor-pointer flex items-center justify-between ${
+                  className={`text-left py-3 border-b border-[#E5E5E2]/80 text-[15px] font-semibold transition-colors duration-150 cursor-pointer flex items-center justify-between ${
                     isActive ? 'text-[#17191D]' : 'text-[#5C6066] hover:text-[#17191D]'
                   }`}
                 >

@@ -1,12 +1,10 @@
 import type { PageRoute, ReviewCategory } from '../data/types';
 
 export const VALID_REVIEW_CATEGORIES: readonly ReviewCategory[] = [
-  'keyboards',
-  'mice',
-  'headphones',
-  'smartphones',
   'laptops',
-  'accessories',
+  'smartphones',
+  'headphones',
+  'keyboards',
 ];
 
 export type ParsedRoute =

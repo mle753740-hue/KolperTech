@@ -11,13 +11,17 @@ export type PageRoute =
 
 export type ArticleKind = 'review' | 'insight' | 'guide';
 
-export type ReviewCategory =
-  | 'keyboards'
-  | 'mice'
-  | 'headphones'
-  | 'smartphones'
+// 4 danh mục sản phẩm chính thức của Kolper Tech
+export type ProductCategory =
   | 'laptops'
-  | 'accessories';
+  | 'smartphones'
+  | 'headphones'
+  | 'keyboards';
+
+export type ReviewCategory = ProductCategory;
+
+// Tách danh mục bài viết để giữ nguyên các bài viết biên tập chung mà không giữ mice/accessories làm danh mục sản phẩm
+export type ArticleCategory = ReviewCategory | 'general';
 
 export type EvidenceType = 'verified' | 'research' | 'tested' | 'analysis';
 
@@ -100,7 +104,7 @@ export interface Article {
   id: string;
   slug: string;
   kind: ArticleKind;
-  category: ReviewCategory;
+  category: ArticleCategory;
   featured?: boolean;
   isTemplate?: boolean;
   evaluationBasis?: EvaluationBasis;
@@ -176,15 +180,40 @@ export interface ComparisonSpecGroup {
   fields: ComparisonSpecField[];
 }
 
-export type ProductDataStatus = 'demonstration' | 'verified';
+export type ProductDataStatus = 'verified' | 'partial' | 'demo';
+
+export interface ProductSource {
+  field: string;
+  url: string;
+  sourceName: string;
+  verifiedAt: string; // Ngày thực tế kiểm tra nguồn (YYYY-MM-DD)
+}
+
+export interface ProductVerification {
+  modelCode: string;
+  dataStatus: ProductDataStatus;
+  sources: ProductSource[];
+  verificationNote?: BilingualText;
+  skuStatusNote?: BilingualText;
+}
+
+export interface ProductImageSource {
+  sourceName: string;
+  sourceUrl: string;
+  licenseNote: BilingualText;
+  verifiedAt: string; // Ngày thực tế kiểm tra ảnh và nguồn (YYYY-MM-DD)
+}
 
 export interface ComparisonProduct {
   id: string;
   name: BilingualText;
   brand: BilingualText;
+  modelCode?: string;
   category: ReviewCategory;
   dataStatus: ProductDataStatus;
+  verification?: ProductVerification;
   image?: string;
+  imageSource?: ProductImageSource;
   diagramType?: Article['diagramType'];
   imageAlt: BilingualText;
   summary: BilingualText;
@@ -195,4 +224,3 @@ export interface ComparisonProduct {
   targetUser: BilingualText;
   editorialFocus: BilingualText;
 }
-

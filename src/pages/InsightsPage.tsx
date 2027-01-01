@@ -47,10 +47,10 @@ export function InsightsPage({
         <div className="text-[12px] font-mono text-[#5C6066] mb-3">
           {UI_STRINGS.insights.eyebrow[language]}
         </div>
-        <h1 className="text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-[#17191D]">
+        <h1 className="font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-[#17191D]">
           {UI_STRINGS.insights.title[language]}
         </h1>
-        <p className="mt-4 text-[16px] leading-[1.68] text-[#5C6066] max-w-[65ch]">
+        <p className="mt-4 text-[16px] leading-[1.6] text-[#5C6066] max-w-[65ch]">
           {UI_STRINGS.insights.description[language]}
         </p>
       </header>
@@ -77,7 +77,7 @@ export function InsightsPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setKindFilter(tab.id)}
-                className={`px-3 py-1.5 text-[13px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
+                className={`px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
                   active
                     ? 'bg-[#17191D] text-[#F7F7F5]'
                     : 'text-[#4B4F56] hover:text-[#17191D]'
@@ -132,7 +132,7 @@ export function InsightsPage({
         </div>
       ) : (
         <div className="py-20 border-t border-[#E5E5E2] text-center">
-          <h2 className="text-[20px] font-semibold text-[#17191D]">
+          <h2 className="font-display text-[20px] font-bold text-[#17191D]">
             {UI_STRINGS.common.noResultsTitle[language]}
           </h2>
           <p className="mt-2 text-[14.5px] text-[#5C6066]">
@@ -144,7 +144,7 @@ export function InsightsPage({
               setQuery('');
               setKindFilter('all');
             }}
-            className="mt-6 px-5 py-2.5 text-[13px] font-medium bg-[#17191D] text-[#F7F7F5] hover:bg-[#2A2D33] transition-colors cursor-pointer"
+            className="mt-6 px-5 py-2.5 text-[13px] font-semibold bg-[#17191D] text-[#F7F7F5] hover:bg-[#2A2D33] transition-colors cursor-pointer"
           >
             {UI_STRINGS.common.clearFilters[language]}
           </button>

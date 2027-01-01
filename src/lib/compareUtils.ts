@@ -6,7 +6,7 @@ import type {
   ReviewCategory,
 } from '../data/types';
 
-export const MAX_COMPARE_PRODUCTS = 3;
+export const MAX_COMPARE_PRODUCTS = 4;
 
 export type SpecRowDiffState = 'identical' | 'different' | 'partial_missing' | 'all_missing';
 

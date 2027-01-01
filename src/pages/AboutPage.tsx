@@ -10,12 +10,10 @@ interface AboutPageProps {
 
 const EVIDENCE_ORDER: EvidenceType[] = ['verified', 'research', 'tested', 'analysis'];
 const METHODOLOGY_CATEGORIES: ReviewCategory[] = [
-  'keyboards',
-  'mice',
-  'headphones',
-  'smartphones',
   'laptops',
-  'accessories',
+  'smartphones',
+  'headphones',
+  'keyboards',
 ];
 
 export function AboutPage({ language, onNavigate }: AboutPageProps) {
@@ -30,20 +28,17 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
         <div className="text-[12px] font-mono text-[#5C6066] mb-3">
           {UI_STRINGS.about.eyebrow[language]}
         </div>
-        <h1 className="text-[clamp(2rem,3.6vw,3rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-[#17191D]">
+        <h1 className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] font-extrabold tracking-[-0.032em] text-[#17191D]">
           {UI_STRINGS.about.title[language]}
         </h1>
-        <p className="mt-6 text-[17px] leading-[1.72] text-[#2A2D33] max-w-[65ch]">
+        <p className="mt-6 text-[16.5px] leading-[1.64] text-[#2A2D33] max-w-[65ch]">
           {UI_STRINGS.about.intro[language]}
-        </p>
-        <p className="mt-4 text-[15px] font-medium text-[#5C6066]">
-          {UI_STRINGS.tagline[language]}
         </p>
       </header>
 
       {/* Editorial Principles */}
       <section className="py-16 border-b border-[#E5E5E2]">
-        <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-[#17191D] mb-10">
+        <h2 className="font-display text-[24px] font-bold tracking-[-0.025em] text-[#17191D] mb-10">
           {UI_STRINGS.about.philosophyTitle[language]}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-10">
@@ -52,10 +47,10 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
               <div className="font-mono text-[12px] text-[#777B80] tabular-nums">
                 {item.index}
               </div>
-              <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#17191D]">
+              <h3 className="text-[18.5px] font-bold tracking-[-0.015em] text-[#17191D]">
                 {item.title[language]}
               </h3>
-              <p className="text-[15px] leading-[1.68] text-[#5C6066]">
+              <p className="text-[15px] leading-[1.6] text-[#5C6066]">
                 {item.body[language]}
               </p>
             </div>
@@ -67,10 +62,10 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
       <section className="py-16 border-b border-[#E5E5E2]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-3">
-            <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-[#17191D]">
+            <h2 className="font-display text-[24px] font-bold tracking-[-0.025em] text-[#17191D]">
               {UI_STRINGS.about.taxonomyTitle[language]}
             </h2>
-            <p className="text-[15px] leading-[1.68] text-[#5C6066]">
+            <p className="text-[15px] leading-[1.6] text-[#5C6066]">
               {UI_STRINGS.about.taxonomyBody[language]}
             </p>
           </div>
@@ -95,10 +90,10 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
       {/* Category-Specific Review Methodology */}
       <section id="methodology" className="py-16 border-b border-[#E5E5E2] scroll-mt-24">
         <div className="max-w-3xl space-y-3 mb-8">
-          <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-[#17191D]">
+          <h2 className="font-display text-[24px] font-bold tracking-[-0.025em] text-[#17191D]">
             {UI_STRINGS.credibility.methodologyTitle[language]}
           </h2>
-          <p className="text-[15px] leading-[1.68] text-[#5C6066]">
+          <p className="text-[15px] leading-[1.6] text-[#5C6066]">
             {UI_STRINGS.credibility.methodologyIntro[language]}
           </p>
         </div>
@@ -117,7 +112,7 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`pb-3 text-[13.5px] font-medium whitespace-nowrap shrink-0 cursor-pointer border-b-2 -mb-[1px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D] ${
+                className={`pb-3 text-[13.5px] font-semibold whitespace-nowrap shrink-0 cursor-pointer border-b-2 -mb-[1px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191D] ${
                   active
                     ? 'border-[#17191D] text-[#17191D]'
                     : 'border-transparent text-[#5C6066] hover:text-[#17191D]'
@@ -167,16 +162,16 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
       <section className="py-16 border-b border-[#E5E5E2]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-3">
-            <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-[#17191D]">
+            <h2 className="font-display text-[24px] font-bold tracking-[-0.025em] text-[#17191D]">
               {UI_STRINGS.credibility.aboutAuthorsTitle[language]}
             </h2>
-            <p className="text-[15px] leading-[1.68] text-[#5C6066]">
+            <p className="text-[15px] leading-[1.6] text-[#5C6066]">
               {UI_STRINGS.credibility.aboutAuthorsIntro[language]}
             </p>
           </div>
           <div className="lg:col-span-8 border-t border-[#17191D] pt-6 space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#17191D]">
+              <h3 className="font-display text-[19px] font-bold tracking-[-0.015em] text-[#17191D]">
                 {editorialDesk.name}
               </h3>
               <span className="font-mono text-[12px] text-[#5C6066]">
@@ -197,10 +192,10 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
       <section className="py-16">
         <div className="border border-[#E5E5E2] bg-[#EFEFEC]/55 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-3">
-            <h2 className="text-[20px] font-semibold text-[#17191D]">
+            <h2 className="font-display text-[20px] font-bold tracking-[-0.02em] text-[#17191D]">
               {UI_STRINGS.about.templatePolicyTitle[language]}
             </h2>
-            <p className="text-[15px] leading-[1.68] text-[#4B4F56]">
+            <p className="text-[15px] leading-[1.6] text-[#4B4F56]">
               {UI_STRINGS.about.templatePolicyBody[language]}
             </p>
           </div>
@@ -208,7 +203,7 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="bg-[#17191D] text-[#F7F7F5] px-6 py-3 text-[14px] font-medium hover:bg-[#2A2D33] transition-colors cursor-pointer whitespace-nowrap"
+              className="bg-[#17191D] text-[#F7F7F5] px-6 py-3 text-[14px] font-semibold hover:bg-[#2A2D33] transition-colors cursor-pointer whitespace-nowrap"
             >
               {UI_STRINGS.nav.contact[language]} →
             </button>
